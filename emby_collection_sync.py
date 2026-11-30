@@ -186,12 +186,12 @@ CUSTOM_LISTS = [
     {"name": "豆瓣 - 一周口碑电影榜", "id": "8648547", "type": "Movie", "mp_subscribe": 3, "notify_missing": True},
     {"name": "豆瓣 - 华语口碑剧集榜", "id": "8648548", "type": "Series", "mp_subscribe": False, "notify_missing": True},
     {"name": "豆瓣 - 全球口碑剧集榜", "id": "8648549", "type": "Series", "mp_subscribe": False, "notify_missing": True},
-    {"name": "豆瓣 - 实时热门电影榜", "id": "8648550", "type": "Movie", "mp_subscribe": 3, "notify_missing": True},
-    {"name": "豆瓣 - 实时热门电视榜", "id": "8648551", "type": "Series", "mp_subscribe": False, "notify_missing": True},
-    {"name": "TMDB - 热门电影榜", "id": "8706223", "type": "Movie", "mp_subscribe": False, "notify_missing": True},
-    {"name": "TMDB - 热门剧集榜", "id": "8706224", "type": "Series", "mp_subscribe": False, "notify_missing": True},
-    {"name": "TMDB - 本周趋势电影榜", "id": "8706225", "type": "Movie", "mp_subscribe": False, "notify_missing": True},
-    {"name": "TMDB - 本周趋势剧集榜", "id": "8706226", "type": "Series", "mp_subscribe": False, "notify_missing": True}
+    {"name": "豆瓣 - 实时热门电影榜", "id": "8648550", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
+    {"name": "豆瓣 - 实时热门电视榜", "id": "8648551", "type": "Series", "mp_subscribe": False, "notify_missing": False},
+    {"name": "TMDB - 热门电影榜", "id": "8706223", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
+    {"name": "TMDB - 热门剧集榜", "id": "8706224", "type": "Series", "mp_subscribe": False, "notify_missing": False},
+    {"name": "TMDB - 本周趋势电影榜", "id": "8706225", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
+    {"name": "TMDB - 本周趋势剧集榜", "id": "8706226", "type": "Series", "mp_subscribe": False, "notify_missing": False}
 ]
 
 # 榜单图标按 ID 匹配 / 榜單圖示按 ID 比對 / Match list icons by ID, independent of translated names.
@@ -884,9 +884,12 @@ MESSAGES = {'\n[Notification preview] Title: {v0}\nContent:\n{v1}': {'zh-CN': '\
  '  - {name}: items: {count}': {'zh-CN': '  - {name}: {count} 部',
                                 'zh-TW': '  - {name}: {count} 部',
                                 'en': '  - {name}: items: {count}'},
- '⚠️ Failed/skipped collections: {names}': {'zh-CN': '⚠️ 失败/跳过的合集：{names}',
-                                            'zh-TW': '⚠️ 失敗/跳過的合集：{names}',
-                                            'en': '⚠️ Failed/skipped collections: {names}'},
+ '⏭️ Skipped {count} collections with too few local matches': {'zh-CN': '⏭️ 匹配不足，跳过 {count} 个合集',
+                                                               'zh-TW': '⏭️ 匹配不足，跳過 {count} 個合集',
+                                                               'en': '⏭️ Skipped {count} collections with too few local matches'},
+ '⚠️ Collection sync failed ({count}): {names}': {'zh-CN': '⚠️ 合集同步失败（{count} 个）：{names}',
+                                                 'zh-TW': '⚠️ 合集同步失敗（{count} 個）：{names}',
+                                                 'en': '⚠️ Collection sync failed ({count}): {names}'},
  '🍿 MP subscription status:': {'zh-CN': '🍿 MP 订阅状态:', 'zh-TW': '🍿 MP 訂閱狀態:', 'en': '🍿 MP subscription status:'},
  'New': {'zh-CN': '新增', 'zh-TW': '新增', 'en': 'New'},
  'Existing': {'zh-CN': '已有', 'zh-TW': '已有', 'en': 'Existing'},
@@ -1475,7 +1478,7 @@ def initialize():
 
 # Statistics for this run.
 sync_stats = {
-    "failed_lists": [], "country_reports": [],
+    "failed_lists": [], "insufficient_matches": [], "country_reports": [],
     "movies": 0, "series": 0, "favs": 0, "fixed_covers": 0,
     "fixed_cover_names": [],
     "fixed_media_covers": {"Movie": [], "Series": []},
@@ -1489,6 +1492,7 @@ sync_stats = {
     "mp_season_failed": 0,
     "poster_failed": [],
     "pending_posters": [], 
+    "rebuilt_collection_ids": set(),
     "lists_report": {}
 }
 # Process each TV show once per run, while checking subscriptions per season.
@@ -1680,11 +1684,10 @@ def fix_missing_media_posters(items):
 
 def fix_missing_collection_posters():
     'Repair missing collection posters from the earliest title, excluding configured lists.'
-    # Exclude configured lists and country collections from generic poster repair.
-    exclude_names = [lst["name"] for lst in CUSTOM_LISTS] + \
-                    [lst["name"] for lst in DOUBAN_GENRE_LISTS] + \
-                    [lst["name"] for lst in DOUBAN_TV_LISTS] + \
-                    [country_collection_name(code, kind) for code in COUNTRY_CODES for kind in ("Movie", "Series")]
+    managed_names = {lst["name"] for lst in CUSTOM_LISTS + DOUBAN_GENRE_LISTS + DOUBAN_TV_LISTS}
+    managed_names.update(country_collection_name(code, kind)
+                         for code in COUNTRY_CODES for kind in ("Movie", "Series"))
+    exclude_names = managed_names | {alias for name in managed_names for alias in OLD_COLLECTION_NAMES.get(name, [])}
     
     print("\n" + "="*45 + tr('\n🖼️ Stage 4: Repair missing collection and media posters (excluding list collections)\n') + "="*45)
     try:
@@ -1692,14 +1695,15 @@ def fix_missing_collection_posters():
 
         fixed_count = 0
         for col in collections:
+            col_id = col["Id"]
             col_name = col["Name"]
-            # Skip collections handled by the list/country sync steps.
-            if col_name in exclude_names:
+            # Emby's collection listing can still show the temporary name after a rename.
+            if col_id in sync_stats["rebuilt_collection_ids"] or col_name in exclude_names:
+                continue
+            if re.sub(r" \[sync-[0-9]+\]$", "", col_name) in exclude_names:
                 continue
             # Check for a missing primary image.
-            if "Primary" not in col.get("ImageTags", {}):
-                col_id = col["Id"]
-                col_name = col["Name"]
+            if not (col.get("ImageTags") or {}).get("Primary"):
                 print(tr('  [Scan] Collection without a poster: {v0}; checking...', v0=col_name))
 
                 # Read collection members in ascending premiere-date order.
@@ -1734,7 +1738,7 @@ def update_collection_by_name(name, item_ids, list_desc="", poster_path=""):
     """
     if not item_ids:
         print(tr('  [Skip] No local matches for [{v0}]; keeping the existing collection', v0=name))
-        sync_stats['failed_lists'].append(name)
+        sync_stats["insufficient_matches"].append(name)
         return False
     col_id = None
     replacement_ready = False
@@ -1778,13 +1782,14 @@ def update_collection_by_name(name, item_ids, list_desc="", poster_path=""):
         response = session.post(f"{EMBY_URL}/emby/Items/{col_id}", params={"api_key": EMBY_API_KEY}, json=metadata)
         response.raise_for_status()
         replacement_ready = True
+        sync_stats["rebuilt_collection_ids"].add(col_id)
+        if poster_path:
+            sync_stats["pending_posters"].append({"id": col_id, "path": poster_path, "name": name})
         for old in old_collections:
             response = session.delete(f"{EMBY_URL}/emby/Items/{old['Id']}", params={"api_key": EMBY_API_KEY})
             response.raise_for_status()
         print(tr('📦 [Success] Collection rebuilt: {v0} ({v1} items)', v0=name, v1=len(item_ids)))
         add_to_all_users_favorites(col_id, name)
-        if poster_path:
-            sync_stats["pending_posters"].append({"id": col_id, "path": poster_path, "name": name})
         return True
     except Exception as error:
         print(tr('Collection rebuild failed: {name} ({error})', name=name, error=safe_text(error)))
@@ -2130,7 +2135,7 @@ def process_custom_list(list_info, mp_existing_ids, emby_tmdb_maps, is_genre=Fal
         sync_ok = update_collection_by_name(name, unique_ids, list_desc, poster_path)
     else:
         print(tr('  [Skip] Fewer than 2 local matches ({v0}); keeping existing collection', v0=len(unique_ids)))
-        sync_stats["failed_lists"].append(name)
+        sync_stats["insufficient_matches"].append(name)
 
     # Show missing-title details unless explicitly disabled.
     sync_stats["lists_report"][name] = {
@@ -2391,8 +2396,11 @@ def process():
     
     for name, count in reversed(sync_stats["country_reports"]):
         report.append(tr('  - {name}: items: {count}', name=name, count=count))
+    if sync_stats["insufficient_matches"]:
+        report.append(tr('⏭️ Skipped {count} collections with too few local matches', count=len(sync_stats["insufficient_matches"])))
     if sync_stats["failed_lists"]:
-        report.append(tr('⚠️ Failed/skipped collections: {names}', names=" / ".join(sync_stats["failed_lists"])))
+        report.append(tr('⚠️ Collection sync failed ({count}): {names}',
+                         count=len(sync_stats["failed_lists"]), names=" / ".join(sync_stats["failed_lists"])))
 
     # Report movie and TV subscriptions separately, including season counts.
     if MP_ENABLE:
@@ -2467,12 +2475,17 @@ def process():
         if len(sync_stats["poster_failed"]) > 3:
             report.append(tr('  • ... {v0} items in total', v0=len(sync_stats['poster_failed'])))
 
-    # Append repaired posters.
+    # Keep skipped collection names and poster repair details in the task log.
+    if sync_stats["insufficient_matches"]:
+        print("\n" + tr('⏭️ Skipped {count} collections with too few local matches', count=len(sync_stats["insufficient_matches"])))
+        for name in sync_stats["insufficient_matches"]:
+            print(f"  • {name}")
+
     fixed_cover_names = sync_stats["fixed_cover_names"] + sync_stats["fixed_media_covers"]["Movie"] + sync_stats["fixed_media_covers"]["Series"]
     if fixed_cover_names:
-        report.append(tr('\n🛠️ [Repaired posters]:'))
+        print(tr('\n🛠️ [Repaired posters]:'))
         for f in fixed_cover_names:
-            report.append(f"  • {f}")
+            print(f"  • {f}")
 
     # Print the report before sending it.
     print(tr('[Notification preview]'))
