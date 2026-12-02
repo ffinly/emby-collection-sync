@@ -705,23 +705,46 @@ MESSAGES = {'\n[Notification preview] Title: {v0}\nContent:\n{v1}': {'zh-CN': '\
  '  [Error] Collection poster repair failed: {v0}': {'zh-CN': '  [错误] 修复无封面合集时发生异常: {v0}',
                                                      'zh-TW': '  [錯誤] 修復無封面合集時發生異常: {v0}',
                                                      'en': '  [Error] Collection poster repair failed: {v0}'},
- '  [Skip] No local matches for [{v0}]; keeping the existing collection': {'zh-CN': '  [跳过] 合集【{v0}】无本地匹配，保留现有合集。', 'zh-TW': '  [跳過] 合集【{v0}】無本機匹配，保留現有合集。', 'en': '  [Skip] No local matches for [{v0}]; keeping the existing collection'},
+ '  [Skip rebuild] {name}: {count}/{minimum} local matches; old and temporary collections cleared': {
+     'zh-CN': '  [跳过重建] {name}：本地匹配 {count} 部，至少需要 {minimum} 部；旧合集和临时残留已清理。',
+     'zh-TW': '  [跳過重建] {name}：本機比對 {count} 部，至少需要 {minimum} 部；舊合集和臨時殘留已清理。',
+     'en': '  [Skip rebuild] {name}: {count}/{minimum} local matches; old and temporary collections cleared'},
  'Cannot obtain the newly created collection ID': {'zh-CN': '无法获取新创建的合集 ID',
                                                    'zh-TW': '無法獲取新創建的合集 ID',
                                                    'en': 'Cannot obtain the newly created collection ID'},
- 'New collection membership verification failed; keeping the old collection': {'zh-CN': '新合集条目校验失败，保留旧合集',
-                                                                               'zh-TW': '新合集條目校驗失敗，保留舊合集',
-                                                                               'en': 'New collection membership verification '
-                                                                                     'failed; keeping the old collection'},
+ 'Emby returned an existing collection ID: {id}': {'zh-CN': 'Emby 返回了未删除的旧合集 ID：{id}',
+                                                    'zh-TW': 'Emby 傳回了未刪除的舊合集 ID：{id}',
+                                                    'en': 'Emby returned an existing collection ID: {id}'},
+ 'Collection membership verification failed': {'zh-CN': '合集条目校验失败',
+                                                'zh-TW': '合集項目驗證失敗',
+                                                'en': 'Collection membership verification failed'},
+ 'Collection name not confirmed by Emby': {'zh-CN': 'Emby 未确认合集的正式名称',
+                                             'zh-TW': 'Emby 未確認合集的正式名稱',
+                                             'en': 'Collection name not confirmed by Emby'},
+ 'Old collection deletion not confirmed; new collection not created': {'zh-CN': '未确认旧合集已删除，不创建新合集',
+                                                                         'zh-TW': '未確認舊合集已刪除，不建立新合集',
+                                                                         'en': 'Old collection deletion not confirmed; new collection not created'},
+ 'Temporary collection deletion not confirmed; new collection not created': {'zh-CN': '未确认历史临时合集已删除，不创建新合集',
+                                                                               'zh-TW': '未確認歷史臨時合集已刪除，不建立新合集',
+                                                                               'en': 'Temporary collection deletion not confirmed; new collection not created'},
+ 'Temporary collections deleted: {count}': {'zh-CN': '已删除历史临时合集：{count} 个',
+                                              'zh-TW': '已刪除歷史臨時合集：{count} 個',
+                                              'en': 'Temporary collections deleted: {count}'},
+ 'Temporary collection deletion not confirmed: {id}': {'zh-CN': '未确认历史临时合集已删除：{id}',
+                                                       'zh-TW': '未確認歷史臨時合集已刪除：{id}',
+                                                       'en': 'Temporary collection deletion not confirmed: {id}'},
  'Emby user list is empty; keeping the old collection': {'zh-CN': 'Emby 用户列表为空，保留旧合集',
                                                          'zh-TW': 'Emby 用戶列表爲空，保留舊合集',
                                                          'en': 'Emby user list is empty; keeping the old collection'},
- '📦 [Success] Collection rebuilt: {v0} ({v1} items)': {'zh-CN': '📦 [成功] 已重新生成合集: {v0} (共 {v1} 部)',
-                                                       'zh-TW': '📦 [成功] 已重新生成合集: {v0} (共 {v1} 部)',
-                                                       'en': '📦 [Success] Collection rebuilt: {v0} ({v1} items)'},
- 'Collection rebuild failed: {name} ({error})': {'zh-CN': '合集重建失败：{name}（{error}）',
-                                                 'zh-TW': '合集重建失敗：{name}（{error}）',
-                                                 'en': 'Collection rebuild failed: {name} ({error})'},
+ '📦 [Success] Collection synchronized: {v0} ({v1} items)': {'zh-CN': '📦 [成功] 已同步合集: {v0} (共 {v1} 部)',
+                                                            'zh-TW': '📦 [成功] 已同步合集: {v0} (共 {v1} 部)',
+                                                            'en': '📦 [Success] Collection synchronized: {v0} ({v1} items)'},
+ 'Collection sync failed: {name} ({error})': {'zh-CN': '合集同步失败：{name}（{error}）',
+                                              'zh-TW': '合集同步失敗：{name}（{error}）',
+                                              'en': 'Collection sync failed: {name} ({error})'},
+ 'Historical temporary collection cleanup': {'zh-CN': '历史临时合集清理',
+                                              'zh-TW': '歷史臨時合集清理',
+                                              'en': 'Historical temporary collection cleanup'},
  'Temporary collection cleanup failed: {id} ({error})': {'zh-CN': '临时合集清理失败：{id}（{error}）',
                                                          'zh-TW': '臨時合集清理失敗：{id}（{error}）',
                                                          'en': 'Temporary collection cleanup failed: {id} ({error})'},
@@ -810,7 +833,6 @@ MESSAGES = {'\n[Notification preview] Title: {v0}\nContent:\n{v1}': {'zh-CN': '\
                                            'zh-TW': '    -> ❌ MP 推送失敗: {v0}',
                                            'en': '    -> ❌ MP subscription failed: {v0}'},
  '{v0} (reason: {v1})': {'zh-CN': '{v0} (失败原因: {v1})', 'zh-TW': '{v0} (失敗原因: {v1})', 'en': '{v0} (reason: {v1})'},
- '  [Skip] Fewer than 2 local matches ({v0}); keeping existing collection': {'zh-CN': '  [跳过] 本地匹配不足 2 部（{v0} 部），保留现有合集。', 'zh-TW': '  [跳過] 本機匹配不足 2 部（{v0} 部），保留現有合集。', 'en': '  [Skip] Fewer than 2 local matches ({v0}); keeping existing collection'},
  'Chinese Movies': {'zh-CN': '国产电影', 'zh-TW': '國產電影', 'en': 'Chinese Movies'},
  'Chinese TV Shows': {'zh-CN': '国产电视剧', 'zh-TW': '國產電視劇', 'en': 'Chinese TV Shows'},
  'Cannot read country cache; querying again': {'zh-CN': '国家缓存无法读取，将重新查询',
@@ -1492,7 +1514,7 @@ sync_stats = {
     "mp_season_failed": 0,
     "poster_failed": [],
     "pending_posters": [], 
-    "rebuilt_collection_ids": set(),
+    "synced_collection_ids": set(),
     "lists_report": {}
 }
 # Process each TV show once per run, while checking subscriptions per season.
@@ -1601,8 +1623,8 @@ def get_original_poster(tmdb_id, item_type="movie", strict_original=False):
     except Exception:
         return ""
 
-def upload_poster_to_emby(col_id, poster_path, col_name, only_if_missing=False):
-    'Upload a Base64 poster and refresh the Emby image cache.'
+def upload_poster_to_emby(col_id, poster_path, col_name, only_if_missing=False, refresh_after_upload=True):
+    'Upload a Base64 poster and optionally trigger an Emby refresh.'
     if not poster_path: return False
     
     # Use the configured image size; w780 reduces daily download traffic.
@@ -1637,9 +1659,9 @@ def upload_poster_to_emby(col_id, poster_path, col_name, only_if_missing=False):
                     if not any(image.get("ImageType") == "Primary" for image in check.json()):
                         print(tr('    ⚠️ [{v0}] upload accepted, but primary image not yet confirmed', v0=col_name))
                         return False
-                # Refresh the Emby image cache.
+                # Avoid another metadata pass on newly named, script-managed collections.
                 try:
-                    if not only_if_missing:
+                    if not only_if_missing and refresh_after_upload:
                         session.post(
                             f"{EMBY_URL}/emby/Items/{col_id}/Refresh",
                             params={"api_key": EMBY_API_KEY, "Recursive": False, "ImageRefreshMode": "FullRefresh"},
@@ -1682,12 +1704,47 @@ def fix_missing_media_posters(items):
         sync_stats["pending_posters"].append({"id": item["Id"], "path": poster_path,
                                             "name": name, "media_type": item_type})
 
-def fix_missing_collection_posters():
-    'Repair missing collection posters from the earliest title, excluding configured lists.'
+def managed_collection_names():
     managed_names = {lst["name"] for lst in CUSTOM_LISTS + DOUBAN_GENRE_LISTS + DOUBAN_TV_LISTS}
     managed_names.update(country_collection_name(code, kind)
                          for code in COUNTRY_CODES for kind in ("Movie", "Series"))
-    exclude_names = managed_names | {alias for name in managed_names for alias in OLD_COLLECTION_NAMES.get(name, [])}
+    return managed_names | {alias for name in managed_names for alias in OLD_COLLECTION_NAMES.get(name, [])}
+
+
+def temporary_collection_base(name):
+    match = re.fullmatch(r"(.+) \[sync-[0-9]{19}\]", name)
+    return match.group(1) if match else None
+
+
+def cleanup_stale_sync_collections():
+    'Delete old BoxSets whose names match the exact timestamp suffix from the old script.'
+    managed_names = managed_collection_names()
+    candidates = [col for col in get_emby_items("BoxSet", fields="")
+                  if col.get("Type") == "BoxSet" and col["Name"] not in managed_names
+                  and temporary_collection_base(col["Name"])]
+    if not candidates:
+        return True
+    accepted = set()
+    for col in candidates:
+        print(f"  • {col['Name']} (ID: {col['Id']})")
+        try:
+            item_id = quote(str(col["Id"]), safe="")
+            response = session.delete(f"{EMBY_URL}/emby/Items/{item_id}", params={"api_key": EMBY_API_KEY})
+            response.raise_for_status()
+            accepted.add(col["Id"])
+        except Exception as error:
+            print(tr('Temporary collection cleanup failed: {id} ({error})', id=col["Id"], error=safe_text(error)))
+    remaining = {col["Id"] for col in get_emby_items("BoxSet", fields="")} if accepted else set()
+    for item_id in sorted(accepted & remaining):
+        print(tr('Temporary collection deletion not confirmed: {id}', id=item_id))
+    deleted = len(accepted - remaining)
+    print(tr('Temporary collections deleted: {count}', count=deleted))
+    return deleted == len(candidates)
+
+
+def fix_missing_collection_posters():
+    'Repair missing collection posters from the earliest title, excluding configured lists.'
+    exclude_names = managed_collection_names()
     
     print("\n" + "="*45 + tr('\n🖼️ Stage 4: Repair missing collection and media posters (excluding list collections)\n') + "="*45)
     try:
@@ -1697,10 +1754,9 @@ def fix_missing_collection_posters():
         for col in collections:
             col_id = col["Id"]
             col_name = col["Name"]
-            # Emby's collection listing can still show the temporary name after a rename.
-            if col_id in sync_stats["rebuilt_collection_ids"] or col_name in exclude_names:
+            if col_id in sync_stats["synced_collection_ids"] or col_name in exclude_names:
                 continue
-            if re.sub(r" \[sync-[0-9]+\]$", "", col_name) in exclude_names:
+            if temporary_collection_base(col_name) in exclude_names:
                 continue
             # Check for a missing primary image.
             if not (col.get("ImageTags") or {}).get("Primary"):
@@ -1730,77 +1786,95 @@ def fix_missing_collection_posters():
     except Exception as e:
         print(tr('  [Error] Collection poster repair failed: {v0}', v0=e))
 
-def update_collection_by_name(name, item_ids, list_desc="", poster_path=""):
-    """Keep daily rebuild ordering; finish the replacement before removing old collections.
-
-    Collection names configured here remain reserved for this script.
-    No cleanup of unrelated or removed-from-config collections is performed.
-    """
-    if not item_ids:
-        print(tr('  [Skip] No local matches for [{v0}]; keeping the existing collection', v0=name))
-        sync_stats["insufficient_matches"].append(name)
+def delete_collections_and_confirm(collections):
+    if not collections:
+        return True
+    if any(col.get("Type") != "BoxSet" for col in collections):
         return False
-    col_id = None
-    replacement_ready = False
+    ids = ",".join(str(col["Id"]) for col in collections)
+    for col in collections:
+        item_id = quote(str(col["Id"]), safe="")
+        response = session.delete(f"{EMBY_URL}/emby/Items/{item_id}", params={"api_key": EMBY_API_KEY})
+        response.raise_for_status()
+    for attempt in range(3):
+        if not get_emby_items("BoxSet", fields="", Ids=ids):
+            return True
+        if attempt < 2:
+            time.sleep(1)
+    return False
+
+
+def update_collection_by_name(name, item_ids, list_desc="", poster_path="", *, min_matches=1):
+    'Clear old copies, then recreate under the final name only when enough items match.'
     try:
-        collections = get_emby_items("BoxSet")
-        target_names = [name] + OLD_COLLECTION_NAMES.get(name, [])
-        old_collections = [item for item in collections if item["Name"] in target_names]
-        # Use a temporary unique name: Emby may otherwise return an existing same-name collection.
-        temporary_name = f"{name} [sync-{time.time_ns()}]"
-        create_res = session.post(f"{EMBY_URL}/emby/Collections", params={
-            "api_key": EMBY_API_KEY, "Name": temporary_name, "Ids": ",".join(item_ids[:BATCH_SIZE])
-        })
-        create_res.raise_for_status()
-        col_id = create_res.json().get("Id")
-        if not col_id or col_id in {item["Id"] for item in old_collections}:
-            col_id = None
+        collections = get_emby_items("BoxSet", fields="")
+        target_names = {name, *OLD_COLLECTION_NAMES.get(name, [])}
+        old = [col for col in collections if col["Name"] in target_names]
+        temporary = [col for col in collections if col["Name"] not in target_names
+                     and temporary_collection_base(col["Name"]) in target_names]
+        item_ids = list(dict.fromkeys(item_ids))
+        rebuild = len(item_ids) >= min_matches
+        users = get_emby_users() if rebuild and list_desc else []
+        if rebuild and list_desc and not users:
+            raise ValueError(tr('Emby user list is empty; keeping the old collection'))
+        if not delete_collections_and_confirm(old):
+            raise ValueError(tr('Old collection deletion not confirmed; new collection not created'))
+        if not delete_collections_and_confirm(temporary):
+            raise ValueError(tr('Temporary collection deletion not confirmed; new collection not created'))
+        if not rebuild:
+            print(tr('  [Skip rebuild] {name}: {count}/{minimum} local matches; old and temporary collections cleared',
+                     name=name, count=len(item_ids), minimum=min_matches))
+            sync_stats["insufficient_matches"].append(name)
+            return False
+
+        response = session.post(f"{EMBY_URL}/emby/Collections", params={
+            "api_key": EMBY_API_KEY, "Name": name, "Ids": ",".join(item_ids[:BATCH_SIZE])})
+        response.raise_for_status()
+        col_id = response.json().get("Id")
+        if not col_id:
             raise ValueError(tr('Cannot obtain the newly created collection ID'))
+        deleted_ids = {col["Id"] for col in old + temporary}
+        if col_id in {col["Id"] for col in collections} - deleted_ids:
+            raise ValueError(tr('Emby returned an existing collection ID: {id}', id=col_id))
         for index in range(BATCH_SIZE, len(item_ids), BATCH_SIZE):
             response = session.post(f"{EMBY_URL}/emby/Collections/{col_id}/Items", params={
-                "api_key": EMBY_API_KEY, "Ids": ",".join(item_ids[index:index+BATCH_SIZE])})
+                "api_key": EMBY_API_KEY, "Ids": ",".join(item_ids[index:index + BATCH_SIZE])})
             response.raise_for_status()
-        # A successful HTTP response alone does not prove all members were added.
+        wanted = set(item_ids)
         for attempt in range(3):
             members = get_emby_items("", fields="", ParentId=col_id, Recursive=False)
-            if {item["Id"] for item in members} == set(item_ids):
+            if {item["Id"] for item in members} == wanted:
                 break
             if attempt < 2:
                 time.sleep(1)
         else:
-            raise ValueError(tr('New collection membership verification failed; keeping the old collection'))
-        users = get_emby_users()
-        if not users:
-            raise ValueError(tr('Emby user list is empty; keeping the old collection'))
-        response = session.get(f"{EMBY_URL}/emby/Users/{users[0]['Id']}/Items/{col_id}",
-                               params={"api_key": EMBY_API_KEY})
-        response.raise_for_status()
-        metadata = response.json()
-        metadata["Name"] = name
+            raise ValueError(tr('Collection membership verification failed'))
         if list_desc:
-            metadata["Overview"] = list_desc
-        response = session.post(f"{EMBY_URL}/emby/Items/{col_id}", params={"api_key": EMBY_API_KEY}, json=metadata)
-        response.raise_for_status()
-        replacement_ready = True
-        sync_stats["rebuilt_collection_ids"].add(col_id)
+            response = session.get(f"{EMBY_URL}/emby/Users/{users[0]['Id']}/Items/{col_id}", params={"api_key": EMBY_API_KEY})
+            response.raise_for_status()
+            metadata = response.json()
+            if metadata.get("Overview") != list_desc:
+                metadata["Overview"] = list_desc
+                response = session.post(f"{EMBY_URL}/emby/Items/{col_id}", params={"api_key": EMBY_API_KEY}, json=metadata)
+                response.raise_for_status()
+
+        for attempt in range(3):
+            current = get_emby_items("BoxSet", fields="", Ids=col_id)
+            if any(item["Id"] == col_id and item.get("Name") == name for item in current):
+                break
+            if attempt < 2:
+                time.sleep(1)
+        else:
+            raise ValueError(tr('Collection name not confirmed by Emby'))
+        sync_stats["synced_collection_ids"].add(col_id)
         if poster_path:
             sync_stats["pending_posters"].append({"id": col_id, "path": poster_path, "name": name})
-        for old in old_collections:
-            response = session.delete(f"{EMBY_URL}/emby/Items/{old['Id']}", params={"api_key": EMBY_API_KEY})
-            response.raise_for_status()
-        print(tr('📦 [Success] Collection rebuilt: {v0} ({v1} items)', v0=name, v1=len(item_ids)))
+        print(tr('📦 [Success] Collection synchronized: {v0} ({v1} items)', v0=name, v1=len(item_ids)))
         add_to_all_users_favorites(col_id, name)
         return True
     except Exception as error:
-        print(tr('Collection rebuild failed: {name} ({error})', name=name, error=safe_text(error)))
+        print(tr('Collection sync failed: {name} ({error})', name=name, error=safe_text(error)))
         sync_stats["failed_lists"].append(name)
-        # Only remove our newly allocated, unfinished container. Never clean up by name here.
-        if col_id and not replacement_ready:
-            try:
-                response = session.delete(f"{EMBY_URL}/emby/Items/{col_id}", params={"api_key": EMBY_API_KEY})
-                response.raise_for_status()
-            except Exception as cleanup_error:
-                print(tr('Temporary collection cleanup failed: {id} ({error})', id=col_id, error=safe_text(cleanup_error)))
         return False
 
 def fetch_tmdb_list_data(list_id):
@@ -2129,13 +2203,7 @@ def process_custom_list(list_info, mp_existing_ids, emby_tmdb_maps, is_genre=Fal
                             sync_stats["mp_movie_failed"] += 1
                         sync_stats["mp_failed"].append(tr('{v0} (reason: {v1})', v0=t_title, v1=reason))
             
-    sync_ok = False
-    unique_ids = list(dict.fromkeys(matched_ids))
-    if len(unique_ids) >= 2:
-        sync_ok = update_collection_by_name(name, unique_ids, list_desc, poster_path)
-    else:
-        print(tr('  [Skip] Fewer than 2 local matches ({v0}); keeping existing collection', v0=len(unique_ids)))
-        sync_stats["insufficient_matches"].append(name)
+    sync_ok = update_collection_by_name(name, matched_ids, list_desc, poster_path, min_matches=2)
 
     # Show missing-title details unless explicitly disabled.
     sync_stats["lists_report"][name] = {
@@ -2332,6 +2400,10 @@ def process():
     
     process_country_collections(all_movies, all_series)
 
+    # Remove old script-generated temporary BoxSets, including lists no longer configured.
+    if not cleanup_stale_sync_collections():
+        sync_stats["failed_lists"].append(tr('Historical temporary collection cleanup'))
+
     # Stage 4: repair missing collection, movie, and TV posters.
     fix_missing_collection_posters()
     fix_missing_media_posters(all_movies + all_series)
@@ -2344,7 +2416,9 @@ def process():
         time.sleep(5)
         
         for p in sync_stats["pending_posters"]:
-            poster_injected = upload_poster_to_emby(p["id"], p["path"], p["name"], only_if_missing=bool(p.get("media_type")))
+            poster_injected = upload_poster_to_emby(p["id"], p["path"], p["name"],
+                                                    only_if_missing=bool(p.get("media_type")),
+                                                    refresh_after_upload=bool(p.get("is_fixed_cover")))
             if poster_injected is None:
                 continue
             if poster_injected and p.get("media_type"):

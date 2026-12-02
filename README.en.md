@@ -11,7 +11,7 @@ Synchronize TMDb lists into Emby collections, report missing titles, optionally 
 ## ✨ Core Features
 
 - **🏆 Automated list sync**: 157 bundled IMDb, Douban, Letterboxd, TMDb, and other lists, plus custom TMDb lists, descriptions, and missing-title reports.
-- **📌 Daily rebuild ordering**: preserve creation order so new collections appear ahead of older collections when Emby sorts by date added, descending. Complete and verify replacements before deleting old collections.
+- **📌 Daily rebuild ordering**: delete matching old collections and create them under their final names so that this run’s collections appear first when sorted by date added, descending.
 - **🌏 Country collections**: `CN` groups mainland China, Hong Kong, Taiwan, and Macao by default. Add other codes as needed; omitting `CN` skips Chinese collections, and an empty list disables country collections.
 - **🌐 One script, three languages**: deploy only `emby_collection_sync.py`, with common settings at the top and built-in Simplified Chinese, Traditional Chinese, and English logs, notifications, and list names.
 - **⭐ Favorite exclusions by username**: automatic favorites are enabled by default, with exact Emby username exclusions and a global switch.
@@ -44,7 +44,7 @@ Notifications use Qinglong's `notify.send`. Without that module, the report prin
 | Common settings at the top | Language, countries, favorite exclusions, connections, proxy, and poster policies |
 | List settings | Core lists, Douban categories, historical names, and icons |
 | Translation data | List names, log and notification messages, and country/region names |
-| Synchronization logic | API calls, daily rebuilds, subscriptions, favorites, and notifications |
+| Synchronization logic | API calls, collection updates, subscriptions, favorites, and notifications |
 
 Common settings appear first, followed by lists, translations, and synchronization logic. `LIST_NAMES` maps list IDs to `zh-CN`, `zh-TW`, and `en` names. `MESSAGES` maps English message keys to `zh-CN`, `zh-TW`, and `en` translations. `COUNTRY_LABELS` holds country/region names in all three languages, `COUNTRY_ALIASES` adds alternate names, and `COUNTRY_LEGACY_LABELS` preserves previous translations for collection renaming. Preserve placeholders such as `{name}` when editing messages. To switch language, change only `LANGUAGE`.
 
@@ -71,7 +71,7 @@ POSTER_SIZE = "w780"                    # w780 / original
 COUNTRY_CACHE_DAYS = 90                 # country-cache lifetime in days; must be positive
 ```
 
-`kids` is an example; the shipped exclusion list is empty. Use actual Emby usernames, not IDs. Excluded users receive no automatic favorites, and existing favorites are not explicitly cleared. Rebuilding changes collection IDs; personal favorite states on deleted collections are not migrated. These settings do not control content access; configure child-account permissions in Emby.
+`kids` is an example; the shipped exclusion list is empty. Use actual Emby usernames, not IDs. Excluded users receive no automatic favorites. Personal favorites on old collections are not migrated across rebuilds. These settings do not control content access; configure child-account permissions in Emby.
 
 `LANGUAGE` controls logs, notifications, bundled list names, and country collection names. TMDb title translations depend on availability. Custom list names and external API error messages remain unchanged.
 
@@ -109,10 +109,10 @@ Configuration is validated before connecting. HTTPS verification is on by defaul
 - All country/region collections use TMDb country codes: movies, including those in the CN group, use `production_countries`; TV shows use `origin_country`. Co-productions may appear in several collections. This classifies production origin, not spoken language.
 - 272 countries/regions have complete offline translations, including historical codes such as `SU` (Soviet Union) and `XC` (Czechoslovakia). `NZ` displays as 新西兰 / 紐西蘭 / New Zealand. Country names require no extra network lookups.
 - Configuration accepts codes and recognized aliases/names: `UK` becomes `GB`, `USA` becomes `US`, and `USSR` becomes `SU`. Leading/trailing spaces and case are ignored; equivalent selections are deduplicated. Codes are recommended. Names resolving to `CN` still select the combined four-region group described above. Unknown selections fail validation before connecting rather than using fuzzy guesses.
-- Previous translations and code-only collection names are retained as migration aliases, so a collection such as `NZ Movies` can be replaced by `New Zealand Movies` without leaving duplicates after a successful rebuild.
+- Previous translations and code-only collection names are recognized as aliases, such as `NZ Movies` for `New Zealand Movies`.
 - TMDb country results are cached for 90 days by default, configurable with `COUNTRY_CACHE_DAYS`; valid cached results are reused and refreshed after expiry. A 404 (entry not found) skips only that title’s country classification and clears its old country cache, allowing other titles to continue; it does not modify the movie or TV show in the Emby library. The next run retries the lookup. Timeouts, rate limits, and other lookup failures use historical cache data when available; without it, existing country collections for that media type are preserved. Titles missing a TMDb ID are logged and skipped for country classification.
 
-Removing CN, another country, or a list stops future creation/rebuilding for it; existing collections are not automatically deleted.
+Removing CN, another country, or a list stops syncing it. Existing formal collections are kept.
 
 ### Lists and MoviePilot
 
@@ -127,21 +127,23 @@ Removing CN, another country, or a list stops future creation/rebuilding for it;
 
 Movie and TV exclusion IDs are configured separately through `MP_EXCLUDE_MOVIE_IDS` and `MP_EXCLUDE_SERIES_IDS`; numeric and string IDs both work. TV subscriptions remain season-specific, with season 0 representing specials. Failed duplicate checks stop the affected subscription flow.
 
-## 📌 Daily rebuild and ordering
+## 📌 Daily rebuild and historical cleanup
 
 Execution follows category lists → core lists → country collections. Category lists and core lists are each created in reverse order. Country collections process TV first, then movies, with country codes in reverse configuration order within each media type. Select **date added, descending** in Emby to put this newly created group ahead of older unrelated collections. If another collection is created later, the next run restores the ordering.
 
-A temporary replacement is created, filled, verified, and renamed before the old collection is removed. Creation, membership, or verification failures preserve the old collection. Every successful rebuild creates a new collection ID and generates its poster according to the configured policy.
+The script deletes collections with the configured name or a recognized historical name, then clears historical temporary copies of that list. It confirms both steps before creating the collection under its final name. If creation fails after deletion, the collection may be absent until the next run retries. The script verifies the final name and membership before processing favorites and posters.
 
-**Targets are identified by configured and historical names**. Reserve these names for the script: manually created collections with the same names are also synchronization targets. Bundled names in previous languages are recognized when switching language. Do not overlap two runs. Forced interruption can leave a temporary collection containing `[sync-...]` in its name; inspect it before manual cleanup.
+**Targets are identified by configured and historical names**. Reserve these names for the script: manually created collections with the same names are also synchronization targets. Bundled names in previous languages are recognized when switching language. Do not overlap two runs.
 
-Failed or incomplete TMDb lists cause no rebuild or subscriptions from partial data. Empty lists and fewer than two local matches preserve existing list collections. Country collections require at least one local match. Match counts determine whether a collection is rebuilt; they do not disable subscriptions for missing titles in a complete list. Unrelated differently named collections are not rebuilt, but the missing-poster repair step still checks them.
+Normal sync deletes historical Emby collections with an exact trailing `[sync-<19-digit timestamp>]`, including lists no longer configured. This removes only the temporary collections, not formal collections or media. No separate command is needed.
+
+Failed or incomplete TMDb requests, or an empty TMDb list, preserve the old formal collection and do not trigger subscriptions from incomplete data. After successfully reading the list and library, zero or one local match still clears the old and temporary collections but skips rebuilding. Country collections require at least one local match to rebuild. Match counts do not disable subscriptions for missing titles in a complete list. Unrelated collections are not synced, but the missing-poster repair step still checks them.
 
 ## 🖼️ Posters and reports
 
 List posters use either the first ranked title or first locally available title. Country collections sort by latest release or library addition and use the first title with an available poster. Collection posters prefer the original language, falling back to other available TMDb posters when necessary. Movie and TV missing-image repair requires an original-language poster and leaves existing primary images alone. Queued uploads execute **sequentially** after collection processing, not asynchronously.
 
-The default image size is `w780`; select `original` if desired. Old images are kept until upload. Reports include core-list details, compact category counts, the first three missing titles, subscriptions, and poster statistics, with a failed/skipped collection list. Category counts indicate collections meeting the match threshold, not successful rebuilds; rebuild failures are listed separately.
+The default image size is `w780`; select `original` if desired. Old images are kept until upload. Reports include core-list details, category counts, the first three missing titles for enabled lists, subscriptions, and poster statistics. Insufficient matches are reported as a count; actual sync failures are listed separately.
 
 ## 🐍 Run without Qinglong
 
