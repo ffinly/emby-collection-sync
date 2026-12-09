@@ -10,7 +10,7 @@
 
 ## ✨ 核心特性
 
-- **🏆 榜單自動同步**：內建 157 個 IMDb、豆瓣、Letterboxd、TMDb 等榜單，支援新增自己的 TMDb 清單、同步簡介並報告缺失影片。
+- **🏆 榜單自動同步**：內建 154 個 IMDb、豆瓣、Letterboxd、TMDb 等榜單，支援新增自己的 TMDb 清單、同步簡介並報告缺失影片。
 - **📌 每日重建置頂**：先刪除符合名稱的舊合集，再以正式名稱建立；按新增日期降序排列時，本輪重建的合集排在前面。
 - **🌏 國家／地區合集**：預設 `CN` 合併中國大陸、香港、臺灣、澳門；可增加其他代碼，不寫 `CN` 則不產生國產合集，留空則關閉國家合集。
 - **🌐 單檔與三語支援**：只需部署 `emby_collection_sync.py`；常用參數在最前面，內建簡體中文、繁體中文和英文日誌、通知及榜單名稱。
@@ -28,7 +28,7 @@
 
 需要 **Python 3.9+**、可訪問的 Emby 服務器和 TMDb API Key。MoviePilot 爲可選功能。
 
-1. 把 [emby_collection_sync.py](emby_collection_sync.py) 放入青龍 `scripts` 目錄；無需額外的 Python 設定檔。
+1. 把 [emby_collection_sync.py](emby_collection_sync.py) 放入青龍 `scripts` 目錄；無需額外的 Python 設定檔。。需要擴充榜單語言時，見[語言設定](#語言設定)。
 2. 在青龍「依賴管理 → Python3」安裝 `requests`、`urllib3`。
 3. 在青龍「環境變數」新增 `EMBY_URL`、`EMBY_API_KEY`、`TMDB_API_KEY`；填寫方式與可選變數見[連線設定](#連線設定預設讀取環境變數)。
 4. 修改腳本頂部的語言、國家碼、收藏例外等參數，以及下方榜單的訂閱策略；同步邏輯無需修改。
@@ -46,15 +46,23 @@
 | 多語言資料 | 榜單譯名、日誌與通知文案、國家／地區名稱 |
 | 同步邏輯 | API 請求、合集更新、訂閱、收藏與通知 |
 
-腳本前面放常用參數，後面依序放榜單、翻譯和同步邏輯。`LIST_NAMES` 按榜單 ID 設定 `zh-CN`、`zh-TW`、`en` 名稱；`MESSAGES` 以英文為鍵，按 `zh-CN`、`zh-TW`、`en` 保存日誌和通知文案；`COUNTRY_LABELS` 設定國家／地區的三語名稱，`COUNTRY_ALIASES` 補充別名，`COUNTRY_LEGACY_LABELS` 保留舊譯名供合集更名比對。修改文案時保留 `{name}` 等佔位符。只需要切換語言時，改 `LANGUAGE` 即可。
+腳本前面放常用參數，後面依序放榜單、翻譯和同步邏輯。`LIST_NAMES` 按榜單 ID 設定 `zh-CN`、`zh-TW`、`en` 名稱；`MESSAGES` 以英文為鍵，按 `zh-CN`、`zh-TW`、`en` 保存日誌和通知文案；`COUNTRY_LABELS` 設定國家／地區的三語名稱，`COUNTRY_ALIASES` 補充別名，`COUNTRY_LEGACY_LABELS` 保留舊譯名供合集更名比對。修改文案時保留 `{name}` 等佔位符。
 
 腳本頂部說明和設定註解提供三語；同步邏輯使用英文程式碼和註解，實際顯示文案從內建三語表讀取。
 
 只需為 `emby_collection_sync.py` 建立排程。更新腳本前，請備份並合併自己的參數和榜單策略。
 
+### 語言設定
+
+- **简体中文 `zh-CN`、繁體中文 `zh-TW`、English `en`**：僅需 `emby_collection_sync.py`。日誌、通知和內建榜單名稱使用所選語言。
+- **其他 30 種語言**：下載 [localization.json](https://raw.githubusercontent.com/ffinly/emby-collection-sync/main/localization.json)，與 `emby_collection_sync.py` 放在同一個目錄。把指令碼頂部的 `LANGUAGE` 改成對應代碼，例如 `LANGUAGE = "ja"`。內建榜單產生的 Emby 合集使用日文名稱，日誌、通知和國家／地區合集使用英文。
+
+擴充語言代碼：`ar`、`ca`、`cs`、`da`、`de`、`el`、`es`、`fi`、`fr`、`he`、`hr`、`hu`、`id`、`it`、`ja`、`ko`、`lt`、`ms`、`nb`、`nl`、`pl`、`pt-BR`、`ro`、`ru`、`sk`、`sv`、`th`、`tr`、`uk`、`vi`。
+
+自訂榜單名稱維持原樣。切換語言時把 JSON 留在同一個目錄，指令碼可識別先前使用的擴充譯名。
+
 ### 腳本頂部的常用參數
 
-設定註解同時提供簡體中文、繁體中文和英文；日誌與通知只顯示 `LANGUAGE` 選取的語言。
 
 ```python
 LANGUAGE = "zh-TW"                    # zh-CN / zh-TW / en；腳本預設為 zh-CN
@@ -73,7 +81,6 @@ COUNTRY_CACHE_DAYS = 90                # 產地快取有效天數，必須大於
 
 上面的 `kids` 是範例，腳本預設例外名單為空。請填寫 **Emby 的實際使用者名稱**，不是使用者 ID；例外使用者不會被自動加入收藏。舊合集的個人收藏不會移轉到新合集。這個設定不是內容存取控制，權限仍需在 Emby 中設定。
 
-`LANGUAGE` 同時影響腳本日誌、通知、內置榜單名稱和國家合集名稱。腳本向 TMDb 請求對應語言的標題；實際返回內容取決於 TMDb 是否提供翻譯。自定義榜單名稱保持原樣，第三方 API 返回的錯誤說明也保留原文。
 
 ### 連線設定（預設讀取環境變數）
 
@@ -165,79 +172,58 @@ python3 emby_collection_sync.py
 
 以下 TMDB 列表完全由自動化爬蟲與 ETL 流水線自動維護。**系統會在每天早上 7:30 (UTC+8) 定時執行數據抓取、比對與同步更新**，確保榜單排名與官方時刻保持一致。
 
+Mac 直裝版線上讀取此儲存庫的榜單定義與 [33 語在地化檔案](localization.json)。
+
 ### 🏆 第一梯隊：大眾必看
 
-* 🍿 **IMDb Top 250 Movies**: [查看網格牆視圖](https://www.themoviedb.org/list/8647021?view=grid)
-* 📺 **IMDb Top 250 TV Shows**: [查看網格牆視圖](https://www.themoviedb.org/list/8647022?view=grid)
+* 🍿 **IMDb 電影 Top 250**: [查看網格牆視圖](https://www.themoviedb.org/list/8647021?view=grid)
+* 📺 **IMDb 影集 Top 250**: [查看網格牆視圖](https://www.themoviedb.org/list/8647022?view=grid)
+* 🎬 **Letterboxd 劇情長片 Top 500**: [查看網格牆視圖](https://www.themoviedb.org/list/8648802?view=grid)
+* 🔥 **Letterboxd 最多影迷電影 Top 250**: [查看網格牆視圖](https://www.themoviedb.org/list/8649224?view=grid)
 * 🎞️ **豆瓣電影 Top 250**: [查看網格牆視圖](https://www.themoviedb.org/list/8647023?view=grid)
 
 ### 🏛️ 第二梯隊：影史殿堂
 
-* 🏛️ **S&S Directors - Greatest Films**: [查看網格牆視圖](https://www.themoviedb.org/list/8649058?view=grid)
-* 🏛️ **S&S Critics - Greatest Films**: [查看網格牆視圖](https://www.themoviedb.org/list/8649050?view=grid)
-* ⭐ **AFI Top 100 (2007)**: [查看網格牆視圖](https://www.themoviedb.org/list/8649041?view=grid)
-* 🎓 **Harvard Film PhD Program**: [查看網格牆視圖](https://www.themoviedb.org/list/8714340?view=grid)
-* 📰 **NYT - 100 Best Movies of the 21st Century (2025)**: [查看網格牆視圖](https://www.themoviedb.org/list/8701141?view=grid)
-* 📡 **NYT - 100 Best TV Shows of the 21st Century (2026)**: [查看網格牆視圖](https://www.themoviedb.org/list/8701142?view=grid)
+* 🏛️ **《視與聽》影史最佳電影（影評人票選）**: [查看網格牆視圖](https://www.themoviedb.org/list/8649050?view=grid)
+* 🏛️ **《視與聽》影史最佳電影（導演票選）**: [查看網格牆視圖](https://www.themoviedb.org/list/8649058?view=grid)
+* 🎥 **TSPDT 影史千佳電影**: [查看網格牆視圖](https://www.themoviedb.org/list/8648821?view=grid)
+* ⭐ **美國電影學會百年百部電影**: [查看網格牆視圖](https://www.themoviedb.org/list/8649041?view=grid)
+* 📝 **羅傑·艾伯特《偉大電影》**: [查看網格牆視圖](https://www.themoviedb.org/list/8649219?view=grid)
+* 📰 **《紐約時報》21 世紀百佳電影**: [查看網格牆視圖](https://www.themoviedb.org/list/8701141?view=grid)
+* 📡 **《紐約時報》21 世紀百佳影集**: [查看網格牆視圖](https://www.themoviedb.org/list/8701142?view=grid)
+* 🎓 **哈佛大學電影博士課程片單**: [查看網格牆視圖](https://www.themoviedb.org/list/8714340?view=grid)
 
-### 🌍 第三梯隊：全球最具含金量大獎矩陣
+### 🌍 第三梯隊：電影大獎
 
-* 🏆 **奧斯卡歷屆最佳影片**: [查看網格牆視圖](https://www.themoviedb.org/list/8648843?view=grid)
-* 🌿 **戛納電影節金棕櫚獎**: [查看網格牆視圖](https://www.themoviedb.org/list/8648844?view=grid)
-* 🦁 **威尼斯電影節金獅獎**: [查看網格牆視圖](https://www.themoviedb.org/list/8648854?view=grid)
-* 🐻 **柏林電影節金熊獎**: [查看網格牆視圖](https://www.themoviedb.org/list/8648852?view=grid)
+* 🏆 **歷屆奧斯卡最佳影片**: [查看網格牆視圖](https://www.themoviedb.org/list/8648843?view=grid)
+* 🌿 **坎城影展金棕櫚獎**: [查看網格牆視圖](https://www.themoviedb.org/list/8648844?view=grid)
+* 🦁 **威尼斯影展金獅獎**: [查看網格牆視圖](https://www.themoviedb.org/list/8648854?view=grid)
+* 🐻 **柏林影展金熊獎**: [查看網格牆視圖](https://www.themoviedb.org/list/8648852?view=grid)
 * 🎭 **英國電影學院獎最佳影片**: [查看網格牆視圖](https://www.themoviedb.org/list/8648848?view=grid)
 * 🌐 **金球獎最佳劇情片**: [查看網格牆視圖](https://www.themoviedb.org/list/8648849?view=grid)
-* 🥂 **金球獎最佳音樂/喜劇片**: [查看網格牆視圖](https://www.themoviedb.org/list/8648850?view=grid)
-* 🍁 **多倫多電影節人民選擇獎**: [查看網格牆視圖](https://www.themoviedb.org/list/8648855?view=grid)
-* 🕊️ **獨立精神獎最佳長片**: [查看網格牆視圖](https://www.themoviedb.org/list/8648851?view=grid)
+* 🥂 **金球獎最佳音樂或喜劇片**: [查看網格牆視圖](https://www.themoviedb.org/list/8648850?view=grid)
+* 🍁 **多倫多國際影展觀眾票選獎**: [查看網格牆視圖](https://www.themoviedb.org/list/8648855?view=grid)
+* 🕊️ **獨立精神獎最佳影片**: [查看網格牆視圖](https://www.themoviedb.org/list/8648851?view=grid)
 
-### 🎬 第四梯隊：高階影迷社區與名家策展
+### 🎬 第四梯隊：Letterboxd 分類榜
 
-* 🎬 **LB Top 500 Films**: [查看網格牆視圖](https://www.themoviedb.org/list/8648802?view=grid)
-* 🔥 **LB Top 250 Films with the Most Fans**: [查看網格牆視圖](https://www.themoviedb.org/list/8649224?view=grid)
-* 💥 **LB Top 250 Action Films**: [查看網格牆視圖](https://www.themoviedb.org/list/8714314?view=grid)
-* 🎨 **LB Top 250 Animated Films**: [查看網格牆視圖](https://www.themoviedb.org/list/8649225?view=grid)
-* 📖 **LB Top 250 Biographical Films**: [查看網格牆視圖](https://www.themoviedb.org/list/8714315?view=grid)
-* 🚔 **LB Top 250 Crime Films**: [查看網格牆視圖](https://www.themoviedb.org/list/8714316?view=grid)
-* 📽️ **LB Top 250 Documentary Films**: [查看網格牆視圖](https://www.themoviedb.org/list/8649231?view=grid)
-* 🌑 **LB Top 100 Film Noir Films**: [查看網格牆視圖](https://www.themoviedb.org/list/8714317?view=grid)
-* 👻 **LB Top 250 Horror Films**: [查看網格牆視圖](https://www.themoviedb.org/list/8714318?view=grid)
-* 🧙 **LB Top 100 Live-Action Fantasy Films**: [查看網格牆視圖](https://www.themoviedb.org/list/8714319?view=grid)
-* 💃 **LB Top 250 Musical Films**: [查看網格牆視圖](https://www.themoviedb.org/list/8714320?view=grid)
-* 🔍 **LB Top 250 Mystery Films**: [查看網格牆視圖](https://www.themoviedb.org/list/8714322?view=grid)
-* 💕 **LB Top 250 Romantic Comedy Films**: [查看網格牆視圖](https://www.themoviedb.org/list/8714328?view=grid)
-* 🚀 **LB Top 250 Science Fiction Films**: [查看網格牆視圖](https://www.themoviedb.org/list/8714330?view=grid)
-* 🏃 **LB Top 100 Sports Films**: [查看網格牆視圖](https://www.themoviedb.org/list/8714333?view=grid)
-* ⚔️ **LB Top 250 War Films**: [查看網格牆視圖](https://www.themoviedb.org/list/8714334?view=grid)
-* 🤠 **LB Top 100 Western Films**: [查看網格牆視圖](https://www.themoviedb.org/list/8714335?view=grid)
-* 📝 **Roger Ebert's Great Movies**: [查看網格牆視圖](https://www.themoviedb.org/list/8649219?view=grid)
+* 💥 **Letterboxd 動作電影 Top 250**: [查看網格牆視圖](https://www.themoviedb.org/list/8714314?view=grid)
+* 🎨 **Letterboxd 動畫電影 Top 250**: [查看網格牆視圖](https://www.themoviedb.org/list/8649225?view=grid)
+* 📖 **Letterboxd 傳記電影 Top 250**: [查看網格牆視圖](https://www.themoviedb.org/list/8714315?view=grid)
+* 🚔 **Letterboxd 犯罪電影 Top 250**: [查看網格牆視圖](https://www.themoviedb.org/list/8714316?view=grid)
+* 📽️ **Letterboxd 紀錄片 Top 250**: [查看網格牆視圖](https://www.themoviedb.org/list/8649231?view=grid)
+* 🌑 **Letterboxd 黑色電影 Top 100**: [查看網格牆視圖](https://www.themoviedb.org/list/8714317?view=grid)
+* 👻 **Letterboxd 恐怖電影 Top 250**: [查看網格牆視圖](https://www.themoviedb.org/list/8714318?view=grid)
+* 🧙 **Letterboxd 真人奇幻電影 Top 100**: [查看網格牆視圖](https://www.themoviedb.org/list/8714319?view=grid)
+* 💃 **Letterboxd 歌舞電影 Top 250**: [查看網格牆視圖](https://www.themoviedb.org/list/8714320?view=grid)
+* 🔍 **Letterboxd 懸疑電影 Top 250**: [查看網格牆視圖](https://www.themoviedb.org/list/8714322?view=grid)
+* 💕 **Letterboxd 愛情喜劇 Top 250**: [查看網格牆視圖](https://www.themoviedb.org/list/8714328?view=grid)
+* 🚀 **Letterboxd 科幻電影 Top 250**: [查看網格牆視圖](https://www.themoviedb.org/list/8714330?view=grid)
+* 🏃 **Letterboxd 體育電影 Top 100**: [查看網格牆視圖](https://www.themoviedb.org/list/8714333?view=grid)
+* ⚔️ **Letterboxd 戰爭電影 Top 250**: [查看網格牆視圖](https://www.themoviedb.org/list/8714334?view=grid)
+* 🤠 **Letterboxd 西部電影 Top 100**: [查看網格牆視圖](https://www.themoviedb.org/list/8714335?view=grid)
 
-### 📚 第五梯隊：超大體量洗版底倉
-
-* 🎥 **TSPDT - 1000 Greatest Films**: [查看網格牆視圖](https://www.themoviedb.org/list/8648821?view=grid)
-* 📖 **1001 Movies You Must See Before You Die**: [查看網格牆視圖](https://www.themoviedb.org/list/8649029?view=grid)
-* 💽 **Criterion Collection**: [查看網格牆視圖](https://www.themoviedb.org/list/8649108?view=grid)
-
-### ✨ 第六梯隊：現代獨立與流行廠牌
-
-* ✨ **Every A24 Film**: [查看網格牆視圖](https://www.themoviedb.org/list/8649217?view=grid)
-* 🔴 **Every NEON Film**: [查看網格牆視圖](https://www.themoviedb.org/list/8649218?view=grid)
-* 🎟️ **Every MUBI Film**: [查看網格牆視圖](https://www.themoviedb.org/list/8649220?view=grid)
-
-### 📈 第七梯隊：實時口碑與趨勢榜
-
-* 📈 **豆瓣 - 一週口碑電影榜**: [查看網格牆視圖](https://www.themoviedb.org/list/8648547?view=grid)
-* 📺 **豆瓣 - 華語口碑劇集榜**: [查看網格牆視圖](https://www.themoviedb.org/list/8648548?view=grid)
-* 🌍 **豆瓣 - 全球口碑劇集榜**: [查看網格牆視圖](https://www.themoviedb.org/list/8648549?view=grid)
-* 🔥 **豆瓣 - 實時熱門電影榜**: [查看網格牆視圖](https://www.themoviedb.org/list/8648550?view=grid)
-* 🔥 **豆瓣 - 實時熱門電視榜**: [查看網格牆視圖](https://www.themoviedb.org/list/8648551?view=grid)
-* 📈 **TMDB - 熱門電影榜**: [查看網格牆視圖](https://www.themoviedb.org/list/8706223?view=grid)
-* 📺 **TMDB - 熱門劇集榜**: [查看網格牆視圖](https://www.themoviedb.org/list/8706224?view=grid)
-* 🔥 **TMDB - 本週趨勢電影榜**: [查看網格牆視圖](https://www.themoviedb.org/list/8706225?view=grid)
-* 🔥 **TMDB - 本週趨勢劇集榜**: [查看網格牆視圖](https://www.themoviedb.org/list/8706226?view=grid)
-
-### 📂 豆瓣電影 28 大分類多維度榜單
+### 📂 第五梯隊：豆瓣電影分類榜
 
 * 🎭 **劇情**: [Top 20](https://www.themoviedb.org/list/8647681?view=grid) | [高分經典](https://www.themoviedb.org/list/8648565?view=grid)
 * 😂 **喜劇**: [近期熱門](https://www.themoviedb.org/list/8648552?view=grid) | [Top 20](https://www.themoviedb.org/list/8647682?view=grid) | [高分經典](https://www.themoviedb.org/list/8648566?view=grid) | [冷門佳作](https://www.themoviedb.org/list/8648595?view=grid)
@@ -268,7 +254,7 @@ python3 emby_collection_sync.py
 * 🏃 **運動**: [Top 20](https://www.themoviedb.org/list/8647708?view=grid) | [高分經典](https://www.themoviedb.org/list/8648594?view=grid)
 * 🌑 **黑色電影**: [Top 20](https://www.themoviedb.org/list/8647709?view=grid)
 
-### 📺 豆瓣電視劇地區與類型榜單
+### 📺 第六梯隊：豆瓣影集分類榜
 
 * 🇨🇳 **大陸劇**: [近期熱門](https://www.themoviedb.org/list/8702683?view=grid) | [高分經典](https://www.themoviedb.org/list/8702684?view=grid) | [冷門佳作](https://www.themoviedb.org/list/8702685?view=grid)
 * 🇺🇸 **美劇**: [近期熱門](https://www.themoviedb.org/list/8702686?view=grid) | [高分經典](https://www.themoviedb.org/list/8702687?view=grid) | [冷門佳作](https://www.themoviedb.org/list/8702688?view=grid)
@@ -280,6 +266,23 @@ python3 emby_collection_sync.py
 * 🇹🇭 **泰劇**: [冷門佳作](https://www.themoviedb.org/list/8702701?view=grid)
 * 🇪🇺 **歐洲劇**: [近期熱門](https://www.themoviedb.org/list/8702702?view=grid) | [高分經典](https://www.themoviedb.org/list/8702703?view=grid)
 * 🎨 **動畫劇集**: [高分經典](https://www.themoviedb.org/list/8702704?view=grid)
+
+### 📈 第七梯隊：熱門與趨勢
+
+* 📈 **豆瓣一週口碑電影榜**: [查看網格牆視圖](https://www.themoviedb.org/list/8648547?view=grid)
+* 📺 **豆瓣華語口碑影集榜**: [查看網格牆視圖](https://www.themoviedb.org/list/8648548?view=grid)
+* 🌍 **豆瓣全球口碑影集榜**: [查看網格牆視圖](https://www.themoviedb.org/list/8648549?view=grid)
+* 🔥 **豆瓣即時熱門電影榜**: [查看網格牆視圖](https://www.themoviedb.org/list/8648550?view=grid)
+* 🔥 **豆瓣即時熱門電視榜**: [查看網格牆視圖](https://www.themoviedb.org/list/8648551?view=grid)
+* 📈 **TMDB 熱門電影榜**: [查看網格牆視圖](https://www.themoviedb.org/list/8706223?view=grid)
+* 📺 **TMDB 熱門影集榜**: [查看網格牆視圖](https://www.themoviedb.org/list/8706224?view=grid)
+* 🔥 **TMDB 本週趨勢電影榜**: [查看網格牆視圖](https://www.themoviedb.org/list/8706225?view=grid)
+* 🔥 **TMDB 本週趨勢影集榜**: [查看網格牆視圖](https://www.themoviedb.org/list/8706226?view=grid)
+
+### 📚 第八梯隊：進階片單
+
+* 📖 **人生必看的 1001 部電影**: [查看網格牆視圖](https://www.themoviedb.org/list/8649029?view=grid)
+* 💽 **Criterion Collection（標準收藏）**: [查看網格牆視圖](https://www.themoviedb.org/list/8649108?view=grid)
 
 ## 📈 Star History
 

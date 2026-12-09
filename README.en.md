@@ -10,7 +10,7 @@ Synchronize TMDb lists into Emby collections, report missing titles, optionally 
 
 ## ✨ Core Features
 
-- **🏆 Automated list sync**: 157 bundled IMDb, Douban, Letterboxd, TMDb, and other lists, plus custom TMDb lists, descriptions, and missing-title reports.
+- **🏆 Automated list sync**: 154 bundled IMDb, Douban, Letterboxd, TMDb, and other lists, plus custom TMDb lists, descriptions, and missing-title reports.
 - **📌 Daily rebuild ordering**: delete matching old collections and create them under their final names so that this run’s collections appear first when sorted by date added, descending.
 - **🌏 Country collections**: `CN` groups mainland China, Hong Kong, Taiwan, and Macao by default. Add other codes as needed; omitting `CN` skips Chinese collections, and an empty list disables country collections.
 - **🌐 One script, three languages**: deploy only `emby_collection_sync.py`, with common settings at the top and built-in Simplified Chinese, Traditional Chinese, and English logs, notifications, and list names.
@@ -28,7 +28,7 @@ Synchronize TMDb lists into Emby collections, report missing titles, optionally 
 
 Requires **Python 3.9+**, an accessible Emby server, and a TMDb API key. MoviePilot is optional.
 
-1. Place [emby_collection_sync.py](emby_collection_sync.py) under Qinglong's `scripts`. No separate Python configuration file is required.
+1. Place [emby_collection_sync.py](emby_collection_sync.py) under Qinglong's `scripts`. No separate Python configuration file is required. See [Language settings](#language-settings) for additional list languages.
 2. Install `requests` and `urllib3` under Qinglong's Python3 dependencies.
 3. Add `EMBY_URL`, `EMBY_API_KEY`, and `TMDB_API_KEY` as environment variables. See [Connections](#connections-environment-variables-by-default) for values and optional settings.
 4. Edit language, country codes, favorite exclusions, and other settings at the top of the script, plus the list subscription policies below. The synchronization logic needs no edits.
@@ -46,15 +46,23 @@ Notifications use Qinglong's `notify.send`. Without that module, the report prin
 | Translation data | List names, log and notification messages, and country/region names |
 | Synchronization logic | API calls, collection updates, subscriptions, favorites, and notifications |
 
-Common settings appear first, followed by lists, translations, and synchronization logic. `LIST_NAMES` maps list IDs to `zh-CN`, `zh-TW`, and `en` names. `MESSAGES` maps English message keys to `zh-CN`, `zh-TW`, and `en` translations. `COUNTRY_LABELS` holds country/region names in all three languages, `COUNTRY_ALIASES` adds alternate names, and `COUNTRY_LEGACY_LABELS` preserves previous translations for collection renaming. Preserve placeholders such as `{name}` when editing messages. To switch language, change only `LANGUAGE`.
+Common settings appear first, followed by lists, translations, and synchronization logic. `LIST_NAMES` maps list IDs to `zh-CN`, `zh-TW`, and `en` names. `MESSAGES` maps English message keys to `zh-CN`, `zh-TW`, and `en` translations. `COUNTRY_LABELS` holds country/region names in all three languages, `COUNTRY_ALIASES` adds alternate names, and `COUNTRY_LEGACY_LABELS` preserves previous translations for collection renaming. Preserve placeholders such as `{name}` when editing messages.
 
 The introduction and configuration comments include all three languages. Synchronization code and comments use English; displayed messages come from the built-in translation tables.
 
 Schedule only `emby_collection_sync.py`. Before updating the script, back up and merge your own settings and list policies.
 
+### Language settings
+
+- **Simplified Chinese `zh-CN`, Traditional Chinese `zh-TW`, and English `en`** require only `emby_collection_sync.py`. Logs, notifications, and built-in list names use the selected language.
+- **30 additional list languages** use [localization.json](https://raw.githubusercontent.com/ffinly/emby-collection-sync/main/localization.json). Put it next to the script and select a listed code, for example `LANGUAGE = "ja"`. Emby collections created from built-in lists use Japanese names. Logs, notifications, and country collections use English.
+
+Additional codes: `ar`, `ca`, `cs`, `da`, `de`, `el`, `es`, `fi`, `fr`, `he`, `hr`, `hu`, `id`, `it`, `ja`, `ko`, `lt`, `ms`, `nb`, `nl`, `pl`, `pt-BR`, `ro`, `ru`, `sk`, `sv`, `th`, `tr`, `uk`, `vi`.
+
+User-defined names stay as entered. Keep the JSON alongside the script when changing languages so it can recognize previous translations.
+
 ### Common settings at the top of the script
 
-Configuration comments include Simplified Chinese, Traditional Chinese, and English; logs and notifications use only the selected `LANGUAGE`.
 
 ```python
 LANGUAGE = "en"                        # zh-CN / zh-TW / en; shipped default: zh-CN
@@ -73,7 +81,6 @@ COUNTRY_CACHE_DAYS = 90                 # country-cache lifetime in days; must b
 
 `kids` is an example; the shipped exclusion list is empty. Use actual Emby usernames, not IDs. Excluded users receive no automatic favorites. Personal favorites on old collections are not migrated across rebuilds. These settings do not control content access; configure child-account permissions in Emby.
 
-`LANGUAGE` controls logs, notifications, bundled list names, and country collection names. TMDb title translations depend on availability. Custom list names and external API error messages remain unchanged.
 
 ### Connections (environment variables by default)
 
@@ -165,79 +172,58 @@ Provide the same environment in your scheduler and use the virtual environment's
 
 The following TMDb lists are fully maintained by automated crawlers and ETL pipelines. **Data fetching, comparison, and synchronization run daily at 07:30 (UTC+8)** to ensure rankings remain perfectly aligned with official sources.
 
+The direct-download Mac edition reads this repository’s list definitions and [33-language localization file](localization.json) online.
+
 ### 🏆 Tier 1: Mainstream Essentials
 
 * 🍿 **IMDb Top 250 Movies**: [View Grid](https://www.themoviedb.org/list/8647021?view=grid)
 * 📺 **IMDb Top 250 TV Shows**: [View Grid](https://www.themoviedb.org/list/8647022?view=grid)
-* 🎞️ **Douban Movies Top 250**: [View Grid](https://www.themoviedb.org/list/8647023?view=grid)
+* 🎬 **Letterboxd Top 500 Narrative Feature Films**: [View Grid](https://www.themoviedb.org/list/8648802?view=grid)
+* 🔥 **Letterboxd Top 250 Films with the Most Fans**: [View Grid](https://www.themoviedb.org/list/8649224?view=grid)
+* 🎞️ **Douban Top 250 Movies**: [View Grid](https://www.themoviedb.org/list/8647023?view=grid)
 
 ### 🏛️ Tier 2: Cinematic Hall of Fame
 
-* 🏛️ **S&S Directors - Greatest Films**: [View Grid](https://www.themoviedb.org/list/8649058?view=grid)
-* 🏛️ **S&S Critics - Greatest Films**: [View Grid](https://www.themoviedb.org/list/8649050?view=grid)
-* ⭐ **AFI Top 100 (2007)**: [View Grid](https://www.themoviedb.org/list/8649041?view=grid)
+* 🏛️ **S&S Greatest Films of All Time (Critics’ Poll)**: [View Grid](https://www.themoviedb.org/list/8649050?view=grid)
+* 🏛️ **S&S Greatest Films of All Time (Directors’ Poll)**: [View Grid](https://www.themoviedb.org/list/8649058?view=grid)
+* 🎥 **TSPDT – The 1,000 Greatest Films**: [View Grid](https://www.themoviedb.org/list/8648821?view=grid)
+* ⭐ **AFI 100 Years…100 Movies**: [View Grid](https://www.themoviedb.org/list/8649041?view=grid)
+* 📝 **Roger Ebert’s Great Movies**: [View Grid](https://www.themoviedb.org/list/8649219?view=grid)
+* 📰 **NYT: Top 100 Movies of the 21st Century**: [View Grid](https://www.themoviedb.org/list/8701141?view=grid)
+* 📡 **NYT: Top 100 TV Shows of the 21st Century**: [View Grid](https://www.themoviedb.org/list/8701142?view=grid)
 * 🎓 **Harvard Film PhD Program**: [View Grid](https://www.themoviedb.org/list/8714340?view=grid)
-* 📰 **NYT - 100 Best Movies of the 21st Century (2025)**: [View Grid](https://www.themoviedb.org/list/8701141?view=grid)
-* 📡 **NYT - 100 Best TV Shows of the 21st Century (2026)**: [View Grid](https://www.themoviedb.org/list/8701142?view=grid)
 
-### 🌍 Tier 3: Global Prestigious Film Awards
+### 🌍 Tier 3: Film Awards
 
-* 🏆 **Oscar Winning Films: Best Picture**: [View Grid](https://www.themoviedb.org/list/8648843?view=grid)
-* 🌿 **Cannes Film Festival Palme d'Or**: [View Grid](https://www.themoviedb.org/list/8648844?view=grid)
-* 🦁 **Venice Film Festival Golden Lion**: [View Grid](https://www.themoviedb.org/list/8648854?view=grid)
-* 🐻 **Berlinale Film Festival Golden Bear**: [View Grid](https://www.themoviedb.org/list/8648852?view=grid)
-* 🎭 **BAFTA Award for Best Film**: [View Grid](https://www.themoviedb.org/list/8648848?view=grid)
-* 🌐 **Golden Globe Best Drama**: [View Grid](https://www.themoviedb.org/list/8648849?view=grid)
-* 🥂 **Golden Globe Best Musical/Comedy**: [View Grid](https://www.themoviedb.org/list/8648850?view=grid)
-* 🍁 **Toronto Film Festival Audience Award**: [View Grid](https://www.themoviedb.org/list/8648855?view=grid)
-* 🕊️ **Indie Spirit Award for Best Feature**: [View Grid](https://www.themoviedb.org/list/8648851?view=grid)
+* 🏆 **Academy Award Winners for Best Picture**: [View Grid](https://www.themoviedb.org/list/8648843?view=grid)
+* 🌿 **Cannes Film Festival Palme d’Or**: [View Grid](https://www.themoviedb.org/list/8648844?view=grid)
+* 🦁 **Venice International Film Festival Golden Lion**: [View Grid](https://www.themoviedb.org/list/8648854?view=grid)
+* 🐻 **Berlin International Film Festival Golden Bear**: [View Grid](https://www.themoviedb.org/list/8648852?view=grid)
+* 🎭 **British Academy Film Award for Best Film**: [View Grid](https://www.themoviedb.org/list/8648848?view=grid)
+* 🌐 **Golden Globe Award for Best Motion Picture – Drama**: [View Grid](https://www.themoviedb.org/list/8648849?view=grid)
+* 🥂 **Golden Globe Award for Best Motion Picture – Musical or Comedy**: [View Grid](https://www.themoviedb.org/list/8648850?view=grid)
+* 🍁 **Toronto International Film Festival People’s Choice Award**: [View Grid](https://www.themoviedb.org/list/8648855?view=grid)
+* 🕊️ **Independent Spirit Award for Best Feature**: [View Grid](https://www.themoviedb.org/list/8648851?view=grid)
 
-### 🎬 Tier 4: Cinephile Communities & Curations
+### 🎬 Tier 4: Letterboxd by Genre
 
-* 🎬 **LB Top 500 Films**: [View Grid](https://www.themoviedb.org/list/8648802?view=grid)
-* 🔥 **LB Top 250 Films with the Most Fans**: [View Grid](https://www.themoviedb.org/list/8649224?view=grid)
-* 💥 **LB Top 250 Action Films**: [View Grid](https://www.themoviedb.org/list/8714314?view=grid)
-* 🎨 **LB Top 250 Animated Films**: [View Grid](https://www.themoviedb.org/list/8649225?view=grid)
-* 📖 **LB Top 250 Biographical Films**: [View Grid](https://www.themoviedb.org/list/8714315?view=grid)
-* 🚔 **LB Top 250 Crime Films**: [View Grid](https://www.themoviedb.org/list/8714316?view=grid)
-* 📽️ **LB Top 250 Documentary Films**: [View Grid](https://www.themoviedb.org/list/8649231?view=grid)
-* 🌑 **LB Top 100 Film Noir Films**: [View Grid](https://www.themoviedb.org/list/8714317?view=grid)
-* 👻 **LB Top 250 Horror Films**: [View Grid](https://www.themoviedb.org/list/8714318?view=grid)
-* 🧙 **LB Top 100 Live-Action Fantasy Films**: [View Grid](https://www.themoviedb.org/list/8714319?view=grid)
-* 💃 **LB Top 250 Musical Films**: [View Grid](https://www.themoviedb.org/list/8714320?view=grid)
-* 🔍 **LB Top 250 Mystery Films**: [View Grid](https://www.themoviedb.org/list/8714322?view=grid)
-* 💕 **LB Top 250 Romantic Comedy Films**: [View Grid](https://www.themoviedb.org/list/8714328?view=grid)
-* 🚀 **LB Top 250 Science Fiction Films**: [View Grid](https://www.themoviedb.org/list/8714330?view=grid)
-* 🏃 **LB Top 100 Sports Films**: [View Grid](https://www.themoviedb.org/list/8714333?view=grid)
-* ⚔️ **LB Top 250 War Films**: [View Grid](https://www.themoviedb.org/list/8714334?view=grid)
-* 🤠 **LB Top 100 Western Films**: [View Grid](https://www.themoviedb.org/list/8714335?view=grid)
-* 📝 **Roger Ebert's Great Movies**: [View Grid](https://www.themoviedb.org/list/8649219?view=grid)
+* 💥 **Letterboxd Top 250 Action Films**: [View Grid](https://www.themoviedb.org/list/8714314?view=grid)
+* 🎨 **Letterboxd Top 250 Animated Films**: [View Grid](https://www.themoviedb.org/list/8649225?view=grid)
+* 📖 **Letterboxd Top 250 Biographical Films**: [View Grid](https://www.themoviedb.org/list/8714315?view=grid)
+* 🚔 **Letterboxd Top 250 Crime Films**: [View Grid](https://www.themoviedb.org/list/8714316?view=grid)
+* 📽️ **Letterboxd Top 250 Documentary Films**: [View Grid](https://www.themoviedb.org/list/8649231?view=grid)
+* 🌑 **Letterboxd Top 100 Film Noir Films**: [View Grid](https://www.themoviedb.org/list/8714317?view=grid)
+* 👻 **Letterboxd Top 250 Horror Films**: [View Grid](https://www.themoviedb.org/list/8714318?view=grid)
+* 🧙 **Letterboxd Top 100 Live-Action Fantasy Films**: [View Grid](https://www.themoviedb.org/list/8714319?view=grid)
+* 💃 **Letterboxd Top 250 Musical Films**: [View Grid](https://www.themoviedb.org/list/8714320?view=grid)
+* 🔍 **Letterboxd Top 250 Mystery Films**: [View Grid](https://www.themoviedb.org/list/8714322?view=grid)
+* 💕 **Letterboxd Top 250 Romantic Comedy Films**: [View Grid](https://www.themoviedb.org/list/8714328?view=grid)
+* 🚀 **Letterboxd Top 250 Science Fiction Films**: [View Grid](https://www.themoviedb.org/list/8714330?view=grid)
+* 🏃 **Letterboxd Top 100 Sports Films**: [View Grid](https://www.themoviedb.org/list/8714333?view=grid)
+* ⚔️ **Letterboxd Top 250 War Films**: [View Grid](https://www.themoviedb.org/list/8714334?view=grid)
+* 🤠 **Letterboxd Top 100 Westerns**: [View Grid](https://www.themoviedb.org/list/8714335?view=grid)
 
-### 📚 Tier 5: Ultimate Collection Targets
-
-* 🎥 **TSPDT - 1000 Greatest Films**: [View Grid](https://www.themoviedb.org/list/8648821?view=grid)
-* 📖 **1001 Movies You Must See Before You Die**: [View Grid](https://www.themoviedb.org/list/8649029?view=grid)
-* 💽 **Criterion Collection**: [View Grid](https://www.themoviedb.org/list/8649108?view=grid)
-
-### ✨ Tier 6: Modern Indie Labels & Studios
-
-* ✨ **Every A24 Film**: [View Grid](https://www.themoviedb.org/list/8649217?view=grid)
-* 🔴 **Every NEON Film**: [View Grid](https://www.themoviedb.org/list/8649218?view=grid)
-* 🎟️ **Every MUBI Film**: [View Grid](https://www.themoviedb.org/list/8649220?view=grid)
-
-### 📈 Tier 7: Trending & Popular
-
-* 📈 **Douban - Weekly Highly Rated Movies**: [View Grid](https://www.themoviedb.org/list/8648547?view=grid)
-* 📺 **Douban - Highly Rated Chinese Series**: [View Grid](https://www.themoviedb.org/list/8648548?view=grid)
-* 🌍 **Douban - Highly Rated Global Series**: [View Grid](https://www.themoviedb.org/list/8648549?view=grid)
-* 🔥 **Douban - Real-time Hot Movies**: [View Grid](https://www.themoviedb.org/list/8648550?view=grid)
-* 🔥 **Douban - Real-time Hot TV Shows**: [View Grid](https://www.themoviedb.org/list/8648551?view=grid)
-* 📈 **TMDB - Popular Movies**: [View Grid](https://www.themoviedb.org/list/8706223?view=grid)
-* 📺 **TMDB - Popular TV Shows**: [View Grid](https://www.themoviedb.org/list/8706224?view=grid)
-* 🔥 **TMDB - Trending Movies This Week**: [View Grid](https://www.themoviedb.org/list/8706225?view=grid)
-* 🔥 **TMDB - Trending TV Shows This Week**: [View Grid](https://www.themoviedb.org/list/8706226?view=grid)
-
-### 📂 Douban 28 Movie Genre Lists
+### 📂 Tier 5: Douban Movie Genre Charts
 
 * 🎭 **Drama**: [Top 20](https://www.themoviedb.org/list/8647681?view=grid) | [Classics](https://www.themoviedb.org/list/8648565?view=grid)
 * 😂 **Comedy**: [Trending](https://www.themoviedb.org/list/8648552?view=grid) | [Top 20](https://www.themoviedb.org/list/8647682?view=grid) | [Classics](https://www.themoviedb.org/list/8648566?view=grid) | [Niche](https://www.themoviedb.org/list/8648595?view=grid)
@@ -268,7 +254,7 @@ The following TMDb lists are fully maintained by automated crawlers and ETL pipe
 * 🏃 **Sports**: [Top 20](https://www.themoviedb.org/list/8647708?view=grid) | [Classics](https://www.themoviedb.org/list/8648594?view=grid)
 * 🌑 **Film Noir**: [Top 20](https://www.themoviedb.org/list/8647709?view=grid)
 
-### 📺 Douban TV Region & Type Lists
+### 📺 Tier 6: Douban TV Region & Genre Charts
 
 * 🇨🇳 **Mainland China**: [Trending](https://www.themoviedb.org/list/8702683?view=grid) | [Classics](https://www.themoviedb.org/list/8702684?view=grid) | [Niche](https://www.themoviedb.org/list/8702685?view=grid)
 * 🇺🇸 **US**: [Trending](https://www.themoviedb.org/list/8702686?view=grid) | [Classics](https://www.themoviedb.org/list/8702687?view=grid) | [Niche](https://www.themoviedb.org/list/8702688?view=grid)
@@ -280,6 +266,23 @@ The following TMDb lists are fully maintained by automated crawlers and ETL pipe
 * 🇹🇭 **Thailand**: [Niche](https://www.themoviedb.org/list/8702701?view=grid)
 * 🇪🇺 **Europe**: [Trending](https://www.themoviedb.org/list/8702702?view=grid) | [Classics](https://www.themoviedb.org/list/8702703?view=grid)
 * 🎨 **Animation**: [Classics](https://www.themoviedb.org/list/8702704?view=grid)
+
+### 📈 Tier 7: Popular & Trending
+
+* 📈 **Douban Weekly Highly Rated Movies**: [View Grid](https://www.themoviedb.org/list/8648547?view=grid)
+* 📺 **Douban Highly Rated Chinese-Language Series**: [View Grid](https://www.themoviedb.org/list/8648548?view=grid)
+* 🌍 **Douban Highly Rated Global Series**: [View Grid](https://www.themoviedb.org/list/8648549?view=grid)
+* 🔥 **Douban Real-Time Popular Movies**: [View Grid](https://www.themoviedb.org/list/8648550?view=grid)
+* 🔥 **Douban Real-Time Popular TV Shows**: [View Grid](https://www.themoviedb.org/list/8648551?view=grid)
+* 📈 **TMDB Popular Movies**: [View Grid](https://www.themoviedb.org/list/8706223?view=grid)
+* 📺 **TMDB Popular TV Shows**: [View Grid](https://www.themoviedb.org/list/8706224?view=grid)
+* 🔥 **TMDB Trending Movies This Week**: [View Grid](https://www.themoviedb.org/list/8706225?view=grid)
+* 🔥 **TMDB Trending TV Shows This Week**: [View Grid](https://www.themoviedb.org/list/8706226?view=grid)
+
+### 📚 Tier 8: Lists for Film Enthusiasts
+
+* 📖 **1001 Movies You Must See Before You Die**: [View Grid](https://www.themoviedb.org/list/8649029?view=grid)
+* 💽 **The Criterion Collection**: [View Grid](https://www.themoviedb.org/list/8649108?view=grid)
 
 ## 📈 Star History
 

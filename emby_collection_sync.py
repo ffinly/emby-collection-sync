@@ -19,7 +19,7 @@ import os
 # LANGUAGE 控制日志、通知、内置榜单和国家合集名称。
 # LANGUAGE 控制日誌、通知、內建榜單和國家合集名稱。
 # LANGUAGE controls logs, notifications, bundled list names, and country collection names.
-LANGUAGE = "zh-CN"                # 简体中文 / 繁體中文 / English: zh-CN / zh-TW / en
+LANGUAGE = "zh-CN"                # zh-CN / zh-TW / en, or another catalog language (see README).
 
 # 每个代码生成电影与剧集合集；本脚本约定 CN 合并中国大陆、香港、台湾、澳门。
 # 每個代碼產生電影與劇集合集；本腳本約定 CN 合併中國大陸、香港、臺灣、澳門。
@@ -119,21 +119,25 @@ CUSTOM_LISTS = [
     # Tier 1: Mainstream Essentials
     {"name": "IMDb Top 250 Movies", "id": "8647021", "type": "Movie", "mp_subscribe": True, "notify_missing": True},
     {"name": "IMDb Top 250 TV Shows", "id": "8647022", "type": "Series", "mp_subscribe": False, "notify_missing": True},
+    {"name": "LB Top 500 Films", "id": "8648802", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
+    {"name": "LB Top 250 Films with the Most Fans", "id": "8649224", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
     {"name": "豆瓣电影 Top 250", "id": "8647023", "type": "Movie", "mp_subscribe": True, "notify_missing": True},
 
     # === 第二梯队：影史殿堂 ===
     # 第二梯隊：影史殿堂
     # Tier 2: Cinematic Hall of Fame
-    {"name": "S&S Directors - Greatest Films", "id": "8649058", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
     {"name": "S&S Critics - Greatest Films", "id": "8649050", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
+    {"name": "S&S Directors - Greatest Films", "id": "8649058", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
+    {"name": "TSPDT - 1000 Greatest Films", "id": "8648821", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
     {"name": "AFI Top 100 (2007)", "id": "8649041", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
-    {"name": "Harvard Film PhD Program", "id": "8714340", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
+    {"name": "Roger Ebert's Great Movies", "id": "8649219", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
     {"name": "NYT - 100 Best Movies of the 21st Century (2025)", "id": "8701141", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
     {"name": "NYT - 100 Best TV Shows of the 21st Century (2026)", "id": "8701142", "type": "Series", "mp_subscribe": False, "notify_missing": False},
+    {"name": "Harvard Film PhD Program", "id": "8714340", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
 
-    # === 第三梯队：全球最具含金量大奖矩阵 ===
-    # 第三梯隊：全球最具含金量大獎矩陣
-    # Tier 3: Global Prestigious Film Awards
+    # === 第三梯队：电影大奖 ===
+    # 第三梯隊：電影大獎
+    # Tier 3: Film Awards
     {"name": "奥斯卡历届最佳影片", "id": "8648843", "type": "Movie", "mp_subscribe": 1, "notify_missing": True},
     {"name": "戛纳电影节金棕榈奖", "id": "8648844", "type": "Movie", "mp_subscribe": 1, "notify_missing": True},
     {"name": "威尼斯电影节金狮奖", "id": "8648854", "type": "Movie", "mp_subscribe": 1, "notify_missing": False},
@@ -144,11 +148,9 @@ CUSTOM_LISTS = [
     {"name": "多伦多电影节人民选择奖", "id": "8648855", "type": "Movie", "mp_subscribe": 1, "notify_missing": False},
     {"name": "独立精神奖最佳长片", "id": "8648851", "type": "Movie", "mp_subscribe": 1, "notify_missing": False},
 
-    # === 第四梯队：高阶影迷社区与名家策展 ===
-    # 第四梯隊：高階影迷社區與名家策展
-    # Tier 4: Cinephile Communities & Curations
-    {"name": "LB Top 500 Films", "id": "8648802", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
-    {"name": "LB Top 250 Films with the Most Fans", "id": "8649224", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
+    # === 第四梯队：Letterboxd 分类榜 ===
+    # 第四梯隊：Letterboxd 分類榜
+    # Tier 4: Letterboxd by Genre
     {"name": "LB Top 250 Action Films", "id": "8714314", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
     {"name": "LB Top 250 Animated Films", "id": "8649225", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
     {"name": "LB Top 250 Biographical Films", "id": "8714315", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
@@ -164,25 +166,10 @@ CUSTOM_LISTS = [
     {"name": "LB Top 100 Sports Films", "id": "8714333", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
     {"name": "LB Top 250 War Films", "id": "8714334", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
     {"name": "LB Top 100 Western Films", "id": "8714335", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
-    {"name": "Roger Ebert's Great Movies", "id": "8649219", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
-    
-    # === 第五梯队：超大体量洗版底仓 ===
-    # 第五梯隊：超大體量洗版底倉
-    # Tier 5: Ultimate Collection Targets
-    {"name": "TSPDT - 1000 Greatest Films", "id": "8648821", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
-    {"name": "1001 Movies You Must See Before You Die", "id": "8649029", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
-    {"name": "Criterion Collection", "id": "8649108", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
-
-    # === 第六梯队：现代独立与流行厂牌 ===
-    # 第六梯隊：現代獨立與流行廠牌
-    # Tier 6: Modern Indie Labels & Studios
-    {"name": "Every A24 Film", "id": "8649217", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
-    {"name": "Every NEON Film", "id": "8649218", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
-    {"name": "Every MUBI Film", "id": "8649220", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
 
     # === 第七梯队：实时口碑与趋势榜 ===
-    # 第七梯隊：實時口碑與趨勢榜
-    # Tier 7: Trending & Popular
+    # 第七梯隊：熱門與趨勢
+    # Tier 7: Popular & Trending
     {"name": "豆瓣 - 一周口碑电影榜", "id": "8648547", "type": "Movie", "mp_subscribe": 3, "notify_missing": True},
     {"name": "豆瓣 - 华语口碑剧集榜", "id": "8648548", "type": "Series", "mp_subscribe": False, "notify_missing": True},
     {"name": "豆瓣 - 全球口碑剧集榜", "id": "8648549", "type": "Series", "mp_subscribe": False, "notify_missing": True},
@@ -191,30 +178,142 @@ CUSTOM_LISTS = [
     {"name": "TMDB - 热门电影榜", "id": "8706223", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
     {"name": "TMDB - 热门剧集榜", "id": "8706224", "type": "Series", "mp_subscribe": False, "notify_missing": False},
     {"name": "TMDB - 本周趋势电影榜", "id": "8706225", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
-    {"name": "TMDB - 本周趋势剧集榜", "id": "8706226", "type": "Series", "mp_subscribe": False, "notify_missing": False}
+    {"name": "TMDB - 本周趋势剧集榜", "id": "8706226", "type": "Series", "mp_subscribe": False, "notify_missing": False},
+
+    # === 第五梯队：超大体量洗版底仓 ===
+    # 第八梯隊：進階片單
+    # Tier 8: Lists for Film Enthusiasts
+    {"name": "1001 Movies You Must See Before You Die", "id": "8649029", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
+    {"name": "Criterion Collection", "id": "8649108", "type": "Movie", "mp_subscribe": False, "notify_missing": False},
 ]
 
+# Display order used by the published preset catalog.
+LIST_SECTION_ORDER = ['第一梯队：大众必看',
+ '第二梯队：影史殿堂',
+ '第三梯队：电影大奖',
+ '第四梯队：Letterboxd 分类榜',
+ 'DOUBAN_GENRE_LISTS',
+ 'DOUBAN_TV_LISTS',
+ '第七梯队：实时口碑与趋势榜',
+ '第五梯队：超大体量洗版底仓']
+
+LIST_SECTION_NAMES = {'第一梯队：大众必看': {'zh-CN': '第一梯队：大众必看', 'zh-TW': '第一梯隊：大眾必看', 'en': 'Tier 1: Mainstream Essentials'},
+ '第二梯队：影史殿堂': {'zh-CN': '第二梯队：影史殿堂', 'zh-TW': '第二梯隊：影史殿堂', 'en': 'Tier 2: Cinematic Hall of Fame'},
+ '第三梯队：电影大奖': {'zh-CN': '第三梯队：电影大奖', 'zh-TW': '第三梯隊：電影大獎', 'en': 'Tier 3: Film Awards'},
+ '第四梯队：Letterboxd 分类榜': {'zh-CN': '第四梯队：Letterboxd 分类榜',
+                         'zh-TW': '第四梯隊：Letterboxd 分類榜',
+                         'en': 'Tier 4: Letterboxd by Genre'},
+ 'DOUBAN_GENRE_LISTS': {'zh-CN': '第五梯队：豆瓣电影分类榜', 'zh-TW': '第五梯隊：豆瓣電影分類榜', 'en': 'Tier 5: Douban Movie Genre Charts'},
+ 'DOUBAN_TV_LISTS': {'zh-CN': '第六梯队：豆瓣剧集分类榜',
+                     'zh-TW': '第六梯隊：豆瓣影集分類榜',
+                     'en': 'Tier 6: Douban TV Region & Genre Charts'},
+ '第七梯队：实时口碑与趋势榜': {'zh-CN': '第七梯队：热门与趋势', 'zh-TW': '第七梯隊：熱門與趨勢', 'en': 'Tier 7: Popular & Trending'},
+ '第五梯队：超大体量洗版底仓': {'zh-CN': '第八梯队：进阶片单', 'zh-TW': '第八梯隊：進階片單', 'en': 'Tier 8: Lists for Film Enthusiasts'}}
+
+LIST_GENRES = {'8714314': {'key': 'action', 'zh-CN': '动作', 'zh-TW': '動作', 'en': 'Action'},
+ '8649225': {'key': 'animation', 'zh-CN': '动画', 'zh-TW': '動畫', 'en': 'Animation'},
+ '8714315': {'key': 'biography', 'zh-CN': '传记', 'zh-TW': '傳記', 'en': 'Biography'},
+ '8714316': {'key': 'crime', 'zh-CN': '犯罪', 'zh-TW': '犯罪', 'en': 'Crime'},
+ '8649231': {'key': 'documentary', 'zh-CN': '纪录片', 'zh-TW': '紀錄片', 'en': 'Documentary'},
+ '8714317': {'key': 'film-noir', 'zh-CN': '黑色电影', 'zh-TW': '黑色電影', 'en': 'Film Noir'},
+ '8714318': {'key': 'horror', 'zh-CN': '恐怖', 'zh-TW': '恐怖', 'en': 'Horror'},
+ '8714319': {'key': 'live-action-fantasy', 'zh-CN': '真人奇幻', 'zh-TW': '真人奇幻', 'en': 'Live-Action Fantasy'},
+ '8714320': {'key': 'musical', 'zh-CN': '歌舞', 'zh-TW': '歌舞', 'en': 'Musical'},
+ '8714322': {'key': 'mystery', 'zh-CN': '悬疑', 'zh-TW': '懸疑', 'en': 'Mystery'},
+ '8714328': {'key': 'romantic-comedy', 'zh-CN': '爱情喜剧', 'zh-TW': '愛情喜劇', 'en': 'Romantic Comedy'},
+ '8714330': {'key': 'science-fiction', 'zh-CN': '科幻', 'zh-TW': '科幻', 'en': 'Sci-Fi'},
+ '8714333': {'key': 'sports', 'zh-CN': '体育', 'zh-TW': '體育', 'en': 'Sports'},
+ '8714334': {'key': 'war', 'zh-CN': '战争', 'zh-TW': '戰爭', 'en': 'War'},
+ '8714335': {'key': 'western', 'zh-CN': '西部', 'zh-TW': '西部', 'en': 'Western'}}
+
+DOUBAN_CATEGORY_EMOJIS = {'剧情': '🎭',
+ '喜剧': '😂',
+ '动作': '💥',
+ '爱情': '❤️',
+ '科幻': '🚀',
+ '动画': '🎨',
+ '悬疑': '🔍',
+ '惊悚': '😱',
+ '恐怖': '👻',
+ '纪录片': '📽️',
+ '短片': '⏱️',
+ '情色': '🔞',
+ '音乐': '🎵',
+ '歌舞': '💃',
+ '家庭': '🏠',
+ '儿童': '👶',
+ '传记': '📖',
+ '历史': '📜',
+ '战争': '⚔️',
+ '犯罪': '🚔',
+ '西部': '🤠',
+ '奇幻': '🧙',
+ '冒险': '🗺️',
+ '灾难': '🌋',
+ '武侠': '🥋',
+ '古装': '🏮',
+ '运动': '🏃',
+ '黑色电影': '🌑',
+ '大陆剧': '🇨🇳',
+ '美剧': '🇺🇸',
+ '英剧': '🇬🇧',
+ '日剧': '🇯🇵',
+ '韩剧': '🇰🇷',
+ '港剧': '🇭🇰',
+ '台剧': '🇨🇳',
+ '泰剧': '🇹🇭',
+ '欧洲剧': '🇪🇺',
+ '动画剧集': '🎨'}
+
 # 榜单图标按 ID 匹配 / 榜單圖示按 ID 比對 / Match list icons by ID, independent of translated names.
-LIST_EMOJIS = {
-    "8647021": "🍿", "8647022": "📺", "8647023": "🎞️",
-    "8649058": "🏛️", "8649050": "🏛️", "8649041": "⭐",
-    "8701141": "📰", "8701142": "📡",
-    "8648843": "🏆", "8648844": "🌿", "8648848": "🎭",
-    "8648849": "🌐", "8648850": "🥂", "8648851": "🕊️",
-    "8648852": "🐻", "8648854": "🦁", "8648855": "🍁",
-    "8648802": "🎬", "8649224": "🔥", "8649225": "🎨",
-    "8649231": "📽️", "8649219": "📝", "8648821": "🎥",
-    "8649029": "📖", "8649108": "💽", "8649217": "✨",
-    "8649218": "🔴", "8649220": "🎟️", "8648547": "📈",
-    "8648548": "📺", "8648549": "🌍", "8648550": "🔥",
-    "8648551": "🔥", "8706223": "📈", "8706224": "📺",
-    "8706225": "🔥", "8706226": "🔥",
-    "8714314": "💥", "8714315": "📖", "8714316": "🚔",
-    "8714317": "🌑", "8714318": "👻", "8714319": "🧙",
-    "8714320": "💃", "8714322": "🔍", "8714328": "💕",
-    "8714330": "🚀", "8714333": "🏃", "8714334": "⚔️",
-    "8714335": "🤠", "8714340": "🎓",
-}
+LIST_EMOJIS = {'8647021': '🍿',
+ '8647022': '📺',
+ '8647023': '🎞️',
+ '8649058': '🏛️',
+ '8649050': '🏛️',
+ '8649041': '⭐',
+ '8701141': '📰',
+ '8701142': '📡',
+ '8648843': '🏆',
+ '8648844': '🌿',
+ '8648848': '🎭',
+ '8648849': '🌐',
+ '8648850': '🥂',
+ '8648851': '🕊️',
+ '8648852': '🐻',
+ '8648854': '🦁',
+ '8648855': '🍁',
+ '8648802': '🎬',
+ '8649224': '🔥',
+ '8649225': '🎨',
+ '8649231': '📽️',
+ '8649219': '📝',
+ '8648821': '🎥',
+ '8649029': '📖',
+ '8649108': '💽',
+ '8648547': '📈',
+ '8648548': '📺',
+ '8648549': '🌍',
+ '8648550': '🔥',
+ '8648551': '🔥',
+ '8706223': '📈',
+ '8706224': '📺',
+ '8706225': '🔥',
+ '8706226': '🔥',
+ '8714314': '💥',
+ '8714315': '📖',
+ '8714316': '🚔',
+ '8714317': '🌑',
+ '8714318': '👻',
+ '8714319': '🧙',
+ '8714320': '💃',
+ '8714322': '🔍',
+ '8714328': '💕',
+ '8714330': '🚀',
+ '8714333': '🏃',
+ '8714334': '⚔️',
+ '8714335': '🤠',
+ '8714340': '🎓'}
 # 历史名称映射 / 歷史名稱對照 / Historical collection names to replace
 # 格式 / 格式 / Format: {"new_name": ["old_name_1", "old_name_2"]}
 OLD_COLLECTION_NAMES = {
@@ -417,158 +516,196 @@ DOUBAN_TV_LISTS = [
 ]
 
 # 内置榜单译名 / 內建榜單譯名 / Localized names of bundled lists
-LIST_NAMES = {'8647021': {'zh-CN': 'IMDb Top 250 Movies', 'zh-TW': 'IMDb Top 250 Movies', 'en': 'IMDb Top 250 Movies'},
- '8647022': {'zh-CN': 'IMDb Top 250 TV Shows', 'zh-TW': 'IMDb Top 250 TV Shows', 'en': 'IMDb Top 250 TV Shows'},
- '8647023': {'zh-CN': '豆瓣电影 Top 250', 'zh-TW': '豆瓣電影 Top 250', 'en': 'Douban Movies Top 250'},
+LIST_NAMES = {'8647021': {'zh-CN': 'IMDb 电影 Top 250', 'zh-TW': 'IMDb 電影 Top 250', 'en': 'IMDb Top 250 Movies'},
+ '8647022': {'zh-CN': 'IMDb 剧集 Top 250', 'zh-TW': 'IMDb 影集 Top 250', 'en': 'IMDb Top 250 TV Shows'},
+ '8648802': {'zh-CN': 'Letterboxd 剧情长片 Top 500',
+             'zh-TW': 'Letterboxd 劇情長片 Top 500',
+             'en': 'Letterboxd Top 500 Narrative Feature Films'},
+ '8649224': {'zh-CN': 'Letterboxd 最多影迷电影 Top 250',
+             'zh-TW': 'Letterboxd 最多影迷電影 Top 250',
+             'en': 'Letterboxd Top 250 Films with the Most Fans'},
+ '8647023': {'zh-CN': '豆瓣电影 Top 250', 'zh-TW': '豆瓣電影 Top 250', 'en': 'Douban Top 250 Movies'},
+ '8649050': {'zh-CN': '《视与听》影史最佳电影（影评人票选）',
+             'zh-TW': '《視與聽》影史最佳電影（影評人票選）',
+             'en': 'S&S Greatest Films of All Time (Critics’ Poll)'},
+ '8649058': {'zh-CN': '《视与听》影史最佳电影（导演票选）',
+             'zh-TW': '《視與聽》影史最佳電影（導演票選）',
+             'en': 'S&S Greatest Films of All Time (Directors’ Poll)'},
+ '8648821': {'zh-CN': 'TSPDT 影史千佳电影', 'zh-TW': 'TSPDT 影史千佳電影', 'en': 'TSPDT – The 1,000 Greatest Films'},
+ '8649041': {'zh-CN': '美国电影学会百年百部电影', 'zh-TW': '美國電影學會百年百部電影', 'en': 'AFI 100 Years…100 Movies'},
+ '8649219': {'zh-CN': '罗杰·艾伯特《伟大电影》', 'zh-TW': '羅傑·艾伯特《偉大電影》', 'en': 'Roger Ebert’s Great Movies'},
+ '8701141': {'zh-CN': '《纽约时报》21 世纪百佳电影', 'zh-TW': '《紐約時報》21 世紀百佳電影', 'en': 'NYT: Top 100 Movies of the 21st Century'},
+ '8701142': {'zh-CN': '《纽约时报》21 世纪百佳剧集',
+             'zh-TW': '《紐約時報》21 世紀百佳影集',
+             'en': 'NYT: Top 100 TV Shows of the 21st Century'},
+ '8714340': {'zh-CN': '哈佛大学电影博士项目片单', 'zh-TW': '哈佛大學電影博士課程片單', 'en': 'Harvard Film PhD Program'},
+ '8648843': {'zh-CN': '历届奥斯卡最佳影片', 'zh-TW': '歷屆奧斯卡最佳影片', 'en': 'Academy Award Winners for Best Picture'},
+ '8648844': {'zh-CN': '戛纳电影节金棕榈奖', 'zh-TW': '坎城影展金棕櫚獎', 'en': 'Cannes Film Festival Palme d’Or'},
+ '8648854': {'zh-CN': '威尼斯电影节金狮奖', 'zh-TW': '威尼斯影展金獅獎', 'en': 'Venice International Film Festival Golden Lion'},
+ '8648852': {'zh-CN': '柏林电影节金熊奖', 'zh-TW': '柏林影展金熊獎', 'en': 'Berlin International Film Festival Golden Bear'},
+ '8648848': {'zh-CN': '英国电影学院奖最佳影片', 'zh-TW': '英國電影學院獎最佳影片', 'en': 'British Academy Film Award for Best Film'},
+ '8648849': {'zh-CN': '金球奖最佳剧情片', 'zh-TW': '金球獎最佳劇情片', 'en': 'Golden Globe Award for Best Motion Picture – Drama'},
+ '8648850': {'zh-CN': '金球奖最佳音乐或喜剧片',
+             'zh-TW': '金球獎最佳音樂或喜劇片',
+             'en': 'Golden Globe Award for Best Motion Picture – Musical or Comedy'},
+ '8648855': {'zh-CN': '多伦多国际电影节人民选择奖',
+             'zh-TW': '多倫多國際影展觀眾票選獎',
+             'en': 'Toronto International Film Festival People’s Choice Award'},
+ '8648851': {'zh-CN': '独立精神奖最佳影片', 'zh-TW': '獨立精神獎最佳影片', 'en': 'Independent Spirit Award for Best Feature'},
+ '8714314': {'zh-CN': 'Letterboxd 动作电影 Top 250',
+             'zh-TW': 'Letterboxd 動作電影 Top 250',
+             'en': 'Letterboxd Top 250 Action Films'},
+ '8649225': {'zh-CN': 'Letterboxd 动画电影 Top 250',
+             'zh-TW': 'Letterboxd 動畫電影 Top 250',
+             'en': 'Letterboxd Top 250 Animated Films'},
+ '8714315': {'zh-CN': 'Letterboxd 传记电影 Top 250',
+             'zh-TW': 'Letterboxd 傳記電影 Top 250',
+             'en': 'Letterboxd Top 250 Biographical Films'},
+ '8714316': {'zh-CN': 'Letterboxd 犯罪电影 Top 250',
+             'zh-TW': 'Letterboxd 犯罪電影 Top 250',
+             'en': 'Letterboxd Top 250 Crime Films'},
+ '8649231': {'zh-CN': 'Letterboxd 纪录片 Top 250',
+             'zh-TW': 'Letterboxd 紀錄片 Top 250',
+             'en': 'Letterboxd Top 250 Documentary Films'},
+ '8714317': {'zh-CN': 'Letterboxd 黑色电影 Top 100',
+             'zh-TW': 'Letterboxd 黑色電影 Top 100',
+             'en': 'Letterboxd Top 100 Film Noir Films'},
+ '8714318': {'zh-CN': 'Letterboxd 恐怖电影 Top 250',
+             'zh-TW': 'Letterboxd 恐怖電影 Top 250',
+             'en': 'Letterboxd Top 250 Horror Films'},
+ '8714319': {'zh-CN': 'Letterboxd 真人奇幻电影 Top 100',
+             'zh-TW': 'Letterboxd 真人奇幻電影 Top 100',
+             'en': 'Letterboxd Top 100 Live-Action Fantasy Films'},
+ '8714320': {'zh-CN': 'Letterboxd 歌舞电影 Top 250',
+             'zh-TW': 'Letterboxd 歌舞電影 Top 250',
+             'en': 'Letterboxd Top 250 Musical Films'},
+ '8714322': {'zh-CN': 'Letterboxd 悬疑电影 Top 250',
+             'zh-TW': 'Letterboxd 懸疑電影 Top 250',
+             'en': 'Letterboxd Top 250 Mystery Films'},
+ '8714328': {'zh-CN': 'Letterboxd 爱情喜剧 Top 250',
+             'zh-TW': 'Letterboxd 愛情喜劇 Top 250',
+             'en': 'Letterboxd Top 250 Romantic Comedy Films'},
+ '8714330': {'zh-CN': 'Letterboxd 科幻电影 Top 250',
+             'zh-TW': 'Letterboxd 科幻電影 Top 250',
+             'en': 'Letterboxd Top 250 Science Fiction Films'},
+ '8714333': {'zh-CN': 'Letterboxd 体育电影 Top 100',
+             'zh-TW': 'Letterboxd 體育電影 Top 100',
+             'en': 'Letterboxd Top 100 Sports Films'},
+ '8714334': {'zh-CN': 'Letterboxd 战争电影 Top 250',
+             'zh-TW': 'Letterboxd 戰爭電影 Top 250',
+             'en': 'Letterboxd Top 250 War Films'},
+ '8714335': {'zh-CN': 'Letterboxd 西部电影 Top 100',
+             'zh-TW': 'Letterboxd 西部電影 Top 100',
+             'en': 'Letterboxd Top 100 Westerns'},
  '8647681': {'zh-CN': '豆瓣电影 - 剧情 - Top 20', 'zh-TW': '豆瓣電影 - 劇情 - Top 20', 'en': 'Douban Movies - Drama - Top 20'},
+ '8648565': {'zh-CN': '豆瓣电影 - 剧情 - 高分经典', 'zh-TW': '豆瓣電影 - 劇情 - 高分經典', 'en': 'Douban Movies - Drama - Classics'},
+ '8648552': {'zh-CN': '豆瓣电影 - 喜剧 - 近期热门', 'zh-TW': '豆瓣電影 - 喜劇 - 近期熱門', 'en': 'Douban Movies - Comedy - Trending'},
  '8647682': {'zh-CN': '豆瓣电影 - 喜剧 - Top 20', 'zh-TW': '豆瓣電影 - 喜劇 - Top 20', 'en': 'Douban Movies - Comedy - Top 20'},
+ '8648566': {'zh-CN': '豆瓣电影 - 喜剧 - 高分经典', 'zh-TW': '豆瓣電影 - 喜劇 - 高分經典', 'en': 'Douban Movies - Comedy - Classics'},
+ '8648595': {'zh-CN': '豆瓣电影 - 喜剧 - 冷门佳作', 'zh-TW': '豆瓣電影 - 喜劇 - 冷門佳作', 'en': 'Douban Movies - Comedy - Niche'},
+ '8648555': {'zh-CN': '豆瓣电影 - 动作 - 近期热门', 'zh-TW': '豆瓣電影 - 動作 - 近期熱門', 'en': 'Douban Movies - Action - Trending'},
  '8647683': {'zh-CN': '豆瓣电影 - 动作 - Top 20', 'zh-TW': '豆瓣電影 - 動作 - Top 20', 'en': 'Douban Movies - Action - Top 20'},
+ '8648568': {'zh-CN': '豆瓣电影 - 动作 - 高分经典', 'zh-TW': '豆瓣電影 - 動作 - 高分經典', 'en': 'Douban Movies - Action - Classics'},
+ '8648597': {'zh-CN': '豆瓣电影 - 动作 - 冷门佳作', 'zh-TW': '豆瓣電影 - 動作 - 冷門佳作', 'en': 'Douban Movies - Action - Niche'},
+ '8648553': {'zh-CN': '豆瓣电影 - 爱情 - 近期热门', 'zh-TW': '豆瓣電影 - 愛情 - 近期熱門', 'en': 'Douban Movies - Romance - Trending'},
  '8647684': {'zh-CN': '豆瓣电影 - 爱情 - Top 20', 'zh-TW': '豆瓣電影 - 愛情 - Top 20', 'en': 'Douban Movies - Romance - Top 20'},
+ '8648567': {'zh-CN': '豆瓣电影 - 爱情 - 高分经典', 'zh-TW': '豆瓣電影 - 愛情 - 高分經典', 'en': 'Douban Movies - Romance - Classics'},
+ '8648596': {'zh-CN': '豆瓣电影 - 爱情 - 冷门佳作', 'zh-TW': '豆瓣電影 - 愛情 - 冷門佳作', 'en': 'Douban Movies - Romance - Niche'},
+ '8648556': {'zh-CN': '豆瓣电影 - 科幻 - 近期热门', 'zh-TW': '豆瓣電影 - 科幻 - 近期熱門', 'en': 'Douban Movies - Sci-Fi - Trending'},
  '8647685': {'zh-CN': '豆瓣电影 - 科幻 - Top 20', 'zh-TW': '豆瓣電影 - 科幻 - Top 20', 'en': 'Douban Movies - Sci-Fi - Top 20'},
- '8647686': {'zh-CN': '豆瓣电影 - 动画 - Top 20', 'zh-TW': '豆瓣電影 - 動畫 - Top 20', 'en': 'Douban Movies - Animation - Top 20'},
+ '8648570': {'zh-CN': '豆瓣电影 - 科幻 - 高分经典', 'zh-TW': '豆瓣電影 - 科幻 - 高分經典', 'en': 'Douban Movies - Sci-Fi - Classics'},
+ '8648598': {'zh-CN': '豆瓣电影 - 科幻 - 冷门佳作', 'zh-TW': '豆瓣電影 - 科幻 - 冷門佳作', 'en': 'Douban Movies - Sci-Fi - Niche'},
+ '8648557': {'zh-CN': '豆瓣电影 - 动画 - 近期热门', 'zh-TW': '豆瓣電影 - 動畫 - 近期熱門', 'en': 'Douban Movies - Animation - Trending'},
+ '8647686': {'zh-CN': '豆瓣电影 - 动画 - Top 20',
+             'zh-TW': '豆瓣電影 - 動畫 - Top 20',
+             'en': 'Douban Movies - Animation - Top 20'},
+ '8648571': {'zh-CN': '豆瓣电影 - 动画 - 高分经典', 'zh-TW': '豆瓣電影 - 動畫 - 高分經典', 'en': 'Douban Movies - Animation - Classics'},
+ '8648599': {'zh-CN': '豆瓣电影 - 动画 - 冷门佳作', 'zh-TW': '豆瓣電影 - 動畫 - 冷門佳作', 'en': 'Douban Movies - Animation - Niche'},
+ '8648558': {'zh-CN': '豆瓣电影 - 悬疑 - 近期热门', 'zh-TW': '豆瓣電影 - 懸疑 - 近期熱門', 'en': 'Douban Movies - Mystery - Trending'},
  '8647687': {'zh-CN': '豆瓣电影 - 悬疑 - Top 20', 'zh-TW': '豆瓣電影 - 懸疑 - Top 20', 'en': 'Douban Movies - Mystery - Top 20'},
+ '8648572': {'zh-CN': '豆瓣电影 - 悬疑 - 高分经典', 'zh-TW': '豆瓣電影 - 懸疑 - 高分經典', 'en': 'Douban Movies - Mystery - Classics'},
+ '8648600': {'zh-CN': '豆瓣电影 - 悬疑 - 冷门佳作', 'zh-TW': '豆瓣電影 - 懸疑 - 冷門佳作', 'en': 'Douban Movies - Mystery - Niche'},
+ '8648560': {'zh-CN': '豆瓣电影 - 惊悚 - 近期热门', 'zh-TW': '豆瓣電影 - 驚悚 - 近期熱門', 'en': 'Douban Movies - Thriller - Trending'},
  '8647688': {'zh-CN': '豆瓣电影 - 惊悚 - Top 20', 'zh-TW': '豆瓣電影 - 驚悚 - Top 20', 'en': 'Douban Movies - Thriller - Top 20'},
+ '8648574': {'zh-CN': '豆瓣电影 - 惊悚 - 高分经典', 'zh-TW': '豆瓣電影 - 驚悚 - 高分經典', 'en': 'Douban Movies - Thriller - Classics'},
+ '8648602': {'zh-CN': '豆瓣电影 - 惊悚 - 冷门佳作', 'zh-TW': '豆瓣電影 - 驚悚 - 冷門佳作', 'en': 'Douban Movies - Thriller - Niche'},
+ '8648562': {'zh-CN': '豆瓣电影 - 恐怖 - 近期热门', 'zh-TW': '豆瓣電影 - 恐怖 - 近期熱門', 'en': 'Douban Movies - Horror - Trending'},
  '8647689': {'zh-CN': '豆瓣电影 - 恐怖 - Top 20', 'zh-TW': '豆瓣電影 - 恐怖 - Top 20', 'en': 'Douban Movies - Horror - Top 20'},
+ '8648581': {'zh-CN': '豆瓣电影 - 恐怖 - 高分经典', 'zh-TW': '豆瓣電影 - 恐怖 - 高分經典', 'en': 'Douban Movies - Horror - Classics'},
+ '8648607': {'zh-CN': '豆瓣电影 - 恐怖 - 冷门佳作', 'zh-TW': '豆瓣電影 - 恐怖 - 冷門佳作', 'en': 'Douban Movies - Horror - Niche'},
  '8647690': {'zh-CN': '豆瓣电影 - 纪录片 - Top 20',
              'zh-TW': '豆瓣電影 - 紀錄片 - Top 20',
              'en': 'Douban Movies - Documentary - Top 20'},
- '8647691': {'zh-CN': '豆瓣电影 - 短片 - Top 20', 'zh-TW': '豆瓣電影 - 短片 - Top 20', 'en': 'Douban Movies - Short Film - Top 20'},
+ '8647691': {'zh-CN': '豆瓣电影 - 短片 - Top 20',
+             'zh-TW': '豆瓣電影 - 短片 - Top 20',
+             'en': 'Douban Movies - Short Film - Top 20'},
  '8647692': {'zh-CN': '豆瓣电影 - 情色 - Top 20', 'zh-TW': '豆瓣電影 - 情色 - Top 20', 'en': 'Douban Movies - Erotica - Top 20'},
+ '8648586': {'zh-CN': '豆瓣电影 - 情色 - 高分经典', 'zh-TW': '豆瓣電影 - 情色 - 高分經典', 'en': 'Douban Movies - Erotica - Classics'},
+ '8648612': {'zh-CN': '豆瓣电影 - 情色 - 冷门佳作', 'zh-TW': '豆瓣電影 - 情色 - 冷門佳作', 'en': 'Douban Movies - Erotica - Niche'},
  '8647693': {'zh-CN': '豆瓣电影 - 音乐 - Top 20', 'zh-TW': '豆瓣電影 - 音樂 - Top 20', 'en': 'Douban Movies - Music - Top 20'},
+ '8648578': {'zh-CN': '豆瓣电影 - 音乐 - 高分经典', 'zh-TW': '豆瓣電影 - 音樂 - 高分經典', 'en': 'Douban Movies - Music - Classics'},
+ '8648604': {'zh-CN': '豆瓣电影 - 音乐 - 冷门佳作', 'zh-TW': '豆瓣電影 - 音樂 - 冷門佳作', 'en': 'Douban Movies - Music - Niche'},
  '8647694': {'zh-CN': '豆瓣电影 - 歌舞 - Top 20', 'zh-TW': '豆瓣電影 - 歌舞 - Top 20', 'en': 'Douban Movies - Musical - Top 20'},
+ '8648584': {'zh-CN': '豆瓣电影 - 歌舞 - 高分经典', 'zh-TW': '豆瓣電影 - 歌舞 - 高分經典', 'en': 'Douban Movies - Musical - Classics'},
+ '8648610': {'zh-CN': '豆瓣电影 - 歌舞 - 冷门佳作', 'zh-TW': '豆瓣電影 - 歌舞 - 冷門佳作', 'en': 'Douban Movies - Musical - Niche'},
  '8647695': {'zh-CN': '豆瓣电影 - 家庭 - Top 20', 'zh-TW': '豆瓣電影 - 家庭 - Top 20', 'en': 'Douban Movies - Family - Top 20'},
+ '8648576': {'zh-CN': '豆瓣电影 - 家庭 - 高分经典', 'zh-TW': '豆瓣電影 - 家庭 - 高分經典', 'en': 'Douban Movies - Family - Classics'},
  '8647696': {'zh-CN': '豆瓣电影 - 儿童 - Top 20', 'zh-TW': '豆瓣電影 - 兒童 - Top 20', 'en': 'Douban Movies - Children - Top 20'},
- '8647697': {'zh-CN': '豆瓣电影 - 传记 - Top 20', 'zh-TW': '豆瓣電影 - 傳記 - Top 20', 'en': 'Douban Movies - Biography - Top 20'},
+ '8648577': {'zh-CN': '豆瓣电影 - 儿童 - 高分经典', 'zh-TW': '豆瓣電影 - 兒童 - 高分經典', 'en': 'Douban Movies - Children - Classics'},
+ '8648564': {'zh-CN': '豆瓣电影 - 传记 - 近期热门', 'zh-TW': '豆瓣電影 - 傳記 - 近期熱門', 'en': 'Douban Movies - Biography - Trending'},
+ '8647697': {'zh-CN': '豆瓣电影 - 传记 - Top 20',
+             'zh-TW': '豆瓣電影 - 傳記 - Top 20',
+             'en': 'Douban Movies - Biography - Top 20'},
+ '8648583': {'zh-CN': '豆瓣电影 - 传记 - 高分经典', 'zh-TW': '豆瓣電影 - 傳記 - 高分經典', 'en': 'Douban Movies - Biography - Classics'},
+ '8648609': {'zh-CN': '豆瓣电影 - 传记 - 冷门佳作', 'zh-TW': '豆瓣電影 - 傳記 - 冷門佳作', 'en': 'Douban Movies - Biography - Niche'},
  '8647698': {'zh-CN': '豆瓣电影 - 历史 - Top 20', 'zh-TW': '豆瓣電影 - 歷史 - Top 20', 'en': 'Douban Movies - History - Top 20'},
+ '8648579': {'zh-CN': '豆瓣电影 - 历史 - 高分经典', 'zh-TW': '豆瓣電影 - 歷史 - 高分經典', 'en': 'Douban Movies - History - Classics'},
+ '8648605': {'zh-CN': '豆瓣电影 - 历史 - 冷门佳作', 'zh-TW': '豆瓣電影 - 歷史 - 冷門佳作', 'en': 'Douban Movies - History - Niche'},
+ '8648563': {'zh-CN': '豆瓣电影 - 战争 - 近期热门', 'zh-TW': '豆瓣電影 - 戰爭 - 近期熱門', 'en': 'Douban Movies - War - Trending'},
  '8647699': {'zh-CN': '豆瓣电影 - 战争 - Top 20', 'zh-TW': '豆瓣電影 - 戰爭 - Top 20', 'en': 'Douban Movies - War - Top 20'},
+ '8648582': {'zh-CN': '豆瓣电影 - 战争 - 高分经典', 'zh-TW': '豆瓣電影 - 戰爭 - 高分經典', 'en': 'Douban Movies - War - Classics'},
+ '8648608': {'zh-CN': '豆瓣电影 - 战争 - 冷门佳作', 'zh-TW': '豆瓣電影 - 戰爭 - 冷門佳作', 'en': 'Douban Movies - War - Niche'},
+ '8648559': {'zh-CN': '豆瓣电影 - 犯罪 - 近期热门', 'zh-TW': '豆瓣電影 - 犯罪 - 近期熱門', 'en': 'Douban Movies - Crime - Trending'},
  '8647700': {'zh-CN': '豆瓣电影 - 犯罪 - Top 20', 'zh-TW': '豆瓣電影 - 犯罪 - Top 20', 'en': 'Douban Movies - Crime - Top 20'},
+ '8648573': {'zh-CN': '豆瓣电影 - 犯罪 - 高分经典', 'zh-TW': '豆瓣電影 - 犯罪 - 高分經典', 'en': 'Douban Movies - Crime - Classics'},
+ '8648601': {'zh-CN': '豆瓣电影 - 犯罪 - 冷门佳作', 'zh-TW': '豆瓣電影 - 犯罪 - 冷門佳作', 'en': 'Douban Movies - Crime - Niche'},
  '8647702': {'zh-CN': '豆瓣电影 - 西部 - Top 20', 'zh-TW': '豆瓣電影 - 西部 - Top 20', 'en': 'Douban Movies - Western - Top 20'},
+ '8648588': {'zh-CN': '豆瓣电影 - 西部 - 高分经典', 'zh-TW': '豆瓣電影 - 西部 - 高分經典', 'en': 'Douban Movies - Western - Classics'},
  '8647703': {'zh-CN': '豆瓣电影 - 奇幻 - Top 20', 'zh-TW': '豆瓣電影 - 奇幻 - Top 20', 'en': 'Douban Movies - Fantasy - Top 20'},
- '8647704': {'zh-CN': '豆瓣电影 - 冒险 - Top 20', 'zh-TW': '豆瓣電影 - 冒險 - Top 20', 'en': 'Douban Movies - Adventure - Top 20'},
+ '8648580': {'zh-CN': '豆瓣电影 - 奇幻 - 高分经典', 'zh-TW': '豆瓣電影 - 奇幻 - 高分經典', 'en': 'Douban Movies - Fantasy - Classics'},
+ '8648606': {'zh-CN': '豆瓣电影 - 奇幻 - 冷门佳作', 'zh-TW': '豆瓣電影 - 奇幻 - 冷門佳作', 'en': 'Douban Movies - Fantasy - Niche'},
+ '8648561': {'zh-CN': '豆瓣电影 - 冒险 - 近期热门', 'zh-TW': '豆瓣電影 - 冒險 - 近期熱門', 'en': 'Douban Movies - Adventure - Trending'},
+ '8647704': {'zh-CN': '豆瓣电影 - 冒险 - Top 20',
+             'zh-TW': '豆瓣電影 - 冒險 - Top 20',
+             'en': 'Douban Movies - Adventure - Top 20'},
+ '8648575': {'zh-CN': '豆瓣电影 - 冒险 - 高分经典', 'zh-TW': '豆瓣電影 - 冒險 - 高分經典', 'en': 'Douban Movies - Adventure - Classics'},
+ '8648603': {'zh-CN': '豆瓣电影 - 冒险 - 冷门佳作', 'zh-TW': '豆瓣電影 - 冒險 - 冷門佳作', 'en': 'Douban Movies - Adventure - Niche'},
  '8647705': {'zh-CN': '豆瓣电影 - 灾难 - Top 20', 'zh-TW': '豆瓣電影 - 災難 - Top 20', 'en': 'Douban Movies - Disaster - Top 20'},
+ '8648587': {'zh-CN': '豆瓣电影 - 灾难 - 高分经典', 'zh-TW': '豆瓣電影 - 災難 - 高分經典', 'en': 'Douban Movies - Disaster - Classics'},
+ '8648613': {'zh-CN': '豆瓣电影 - 灾难 - 冷门佳作', 'zh-TW': '豆瓣電影 - 災難 - 冷門佳作', 'en': 'Douban Movies - Disaster - Niche'},
  '8647706': {'zh-CN': '豆瓣电影 - 武侠 - Top 20', 'zh-TW': '豆瓣電影 - 武俠 - Top 20', 'en': 'Douban Movies - Wuxia - Top 20'},
+ '8648585': {'zh-CN': '豆瓣电影 - 武侠 - 高分经典', 'zh-TW': '豆瓣電影 - 武俠 - 高分經典', 'en': 'Douban Movies - Wuxia - Classics'},
+ '8648611': {'zh-CN': '豆瓣电影 - 武侠 - 冷门佳作', 'zh-TW': '豆瓣電影 - 武俠 - 冷門佳作', 'en': 'Douban Movies - Wuxia - Niche'},
  '8647707': {'zh-CN': '豆瓣电影 - 古装 - Top 20',
              'zh-TW': '豆瓣電影 - 古裝 - Top 20',
              'en': 'Douban Movies - Period & Costume - Top 20'},
- '8647708': {'zh-CN': '豆瓣电影 - 运动 - Top 20', 'zh-TW': '豆瓣電影 - 運動 - Top 20', 'en': 'Douban Movies - Sports - Top 20'},
- '8647709': {'zh-CN': '豆瓣电影 - 黑色电影 - Top 20',
-             'zh-TW': '豆瓣電影 - 黑色電影 - Top 20',
-             'en': 'Douban Movies - Film Noir - Top 20'},
- '8648547': {'zh-CN': '豆瓣 - 一周口碑电影榜', 'zh-TW': '豆瓣 - 一週口碑電影榜', 'en': 'Douban - Weekly Highly Rated Movies'},
- '8648548': {'zh-CN': '豆瓣 - 华语口碑剧集榜', 'zh-TW': '豆瓣 - 華語口碑劇集榜', 'en': 'Douban - Highly Rated Chinese Series'},
- '8648549': {'zh-CN': '豆瓣 - 全球口碑剧集榜', 'zh-TW': '豆瓣 - 全球口碑劇集榜', 'en': 'Douban - Highly Rated Global Series'},
- '8648550': {'zh-CN': '豆瓣 - 实时热门电影榜', 'zh-TW': '豆瓣 - 實時熱門電影榜', 'en': 'Douban - Real-time Hot Movies'},
- '8648551': {'zh-CN': '豆瓣 - 实时热门电视榜', 'zh-TW': '豆瓣 - 實時熱門電視榜', 'en': 'Douban - Real-time Hot TV Shows'},
- '8648552': {'zh-CN': '豆瓣电影 - 喜剧 - 近期热门', 'zh-TW': '豆瓣電影 - 喜劇 - 近期熱門', 'en': 'Douban Movies - Comedy - Trending'},
- '8648553': {'zh-CN': '豆瓣电影 - 爱情 - 近期热门', 'zh-TW': '豆瓣電影 - 愛情 - 近期熱門', 'en': 'Douban Movies - Romance - Trending'},
- '8648555': {'zh-CN': '豆瓣电影 - 动作 - 近期热门', 'zh-TW': '豆瓣電影 - 動作 - 近期熱門', 'en': 'Douban Movies - Action - Trending'},
- '8648556': {'zh-CN': '豆瓣电影 - 科幻 - 近期热门', 'zh-TW': '豆瓣電影 - 科幻 - 近期熱門', 'en': 'Douban Movies - Sci-Fi - Trending'},
- '8648557': {'zh-CN': '豆瓣电影 - 动画 - 近期热门', 'zh-TW': '豆瓣電影 - 動畫 - 近期熱門', 'en': 'Douban Movies - Animation - Trending'},
- '8648558': {'zh-CN': '豆瓣电影 - 悬疑 - 近期热门', 'zh-TW': '豆瓣電影 - 懸疑 - 近期熱門', 'en': 'Douban Movies - Mystery - Trending'},
- '8648559': {'zh-CN': '豆瓣电影 - 犯罪 - 近期热门', 'zh-TW': '豆瓣電影 - 犯罪 - 近期熱門', 'en': 'Douban Movies - Crime - Trending'},
- '8648560': {'zh-CN': '豆瓣电影 - 惊悚 - 近期热门', 'zh-TW': '豆瓣電影 - 驚悚 - 近期熱門', 'en': 'Douban Movies - Thriller - Trending'},
- '8648561': {'zh-CN': '豆瓣电影 - 冒险 - 近期热门', 'zh-TW': '豆瓣電影 - 冒險 - 近期熱門', 'en': 'Douban Movies - Adventure - Trending'},
- '8648562': {'zh-CN': '豆瓣电影 - 恐怖 - 近期热门', 'zh-TW': '豆瓣電影 - 恐怖 - 近期熱門', 'en': 'Douban Movies - Horror - Trending'},
- '8648563': {'zh-CN': '豆瓣电影 - 战争 - 近期热门', 'zh-TW': '豆瓣電影 - 戰爭 - 近期熱門', 'en': 'Douban Movies - War - Trending'},
- '8648564': {'zh-CN': '豆瓣电影 - 传记 - 近期热门', 'zh-TW': '豆瓣電影 - 傳記 - 近期熱門', 'en': 'Douban Movies - Biography - Trending'},
- '8648565': {'zh-CN': '豆瓣电影 - 剧情 - 高分经典', 'zh-TW': '豆瓣電影 - 劇情 - 高分經典', 'en': 'Douban Movies - Drama - Classics'},
- '8648566': {'zh-CN': '豆瓣电影 - 喜剧 - 高分经典', 'zh-TW': '豆瓣電影 - 喜劇 - 高分經典', 'en': 'Douban Movies - Comedy - Classics'},
- '8648567': {'zh-CN': '豆瓣电影 - 爱情 - 高分经典', 'zh-TW': '豆瓣電影 - 愛情 - 高分經典', 'en': 'Douban Movies - Romance - Classics'},
- '8648568': {'zh-CN': '豆瓣电影 - 动作 - 高分经典', 'zh-TW': '豆瓣電影 - 動作 - 高分經典', 'en': 'Douban Movies - Action - Classics'},
- '8648570': {'zh-CN': '豆瓣电影 - 科幻 - 高分经典', 'zh-TW': '豆瓣電影 - 科幻 - 高分經典', 'en': 'Douban Movies - Sci-Fi - Classics'},
- '8648571': {'zh-CN': '豆瓣电影 - 动画 - 高分经典', 'zh-TW': '豆瓣電影 - 動畫 - 高分經典', 'en': 'Douban Movies - Animation - Classics'},
- '8648572': {'zh-CN': '豆瓣电影 - 悬疑 - 高分经典', 'zh-TW': '豆瓣電影 - 懸疑 - 高分經典', 'en': 'Douban Movies - Mystery - Classics'},
- '8648573': {'zh-CN': '豆瓣电影 - 犯罪 - 高分经典', 'zh-TW': '豆瓣電影 - 犯罪 - 高分經典', 'en': 'Douban Movies - Crime - Classics'},
- '8648574': {'zh-CN': '豆瓣电影 - 惊悚 - 高分经典', 'zh-TW': '豆瓣電影 - 驚悚 - 高分經典', 'en': 'Douban Movies - Thriller - Classics'},
- '8648575': {'zh-CN': '豆瓣电影 - 冒险 - 高分经典', 'zh-TW': '豆瓣電影 - 冒險 - 高分經典', 'en': 'Douban Movies - Adventure - Classics'},
- '8648576': {'zh-CN': '豆瓣电影 - 家庭 - 高分经典', 'zh-TW': '豆瓣電影 - 家庭 - 高分經典', 'en': 'Douban Movies - Family - Classics'},
- '8648577': {'zh-CN': '豆瓣电影 - 儿童 - 高分经典', 'zh-TW': '豆瓣電影 - 兒童 - 高分經典', 'en': 'Douban Movies - Children - Classics'},
- '8648578': {'zh-CN': '豆瓣电影 - 音乐 - 高分经典', 'zh-TW': '豆瓣電影 - 音樂 - 高分經典', 'en': 'Douban Movies - Music - Classics'},
- '8648579': {'zh-CN': '豆瓣电影 - 历史 - 高分经典', 'zh-TW': '豆瓣電影 - 歷史 - 高分經典', 'en': 'Douban Movies - History - Classics'},
- '8648580': {'zh-CN': '豆瓣电影 - 奇幻 - 高分经典', 'zh-TW': '豆瓣電影 - 奇幻 - 高分經典', 'en': 'Douban Movies - Fantasy - Classics'},
- '8648581': {'zh-CN': '豆瓣电影 - 恐怖 - 高分经典', 'zh-TW': '豆瓣電影 - 恐怖 - 高分經典', 'en': 'Douban Movies - Horror - Classics'},
- '8648582': {'zh-CN': '豆瓣电影 - 战争 - 高分经典', 'zh-TW': '豆瓣電影 - 戰爭 - 高分經典', 'en': 'Douban Movies - War - Classics'},
- '8648583': {'zh-CN': '豆瓣电影 - 传记 - 高分经典', 'zh-TW': '豆瓣電影 - 傳記 - 高分經典', 'en': 'Douban Movies - Biography - Classics'},
- '8648584': {'zh-CN': '豆瓣电影 - 歌舞 - 高分经典', 'zh-TW': '豆瓣電影 - 歌舞 - 高分經典', 'en': 'Douban Movies - Musical - Classics'},
- '8648585': {'zh-CN': '豆瓣电影 - 武侠 - 高分经典', 'zh-TW': '豆瓣電影 - 武俠 - 高分經典', 'en': 'Douban Movies - Wuxia - Classics'},
- '8648586': {'zh-CN': '豆瓣电影 - 情色 - 高分经典', 'zh-TW': '豆瓣電影 - 情色 - 高分經典', 'en': 'Douban Movies - Erotica - Classics'},
- '8648587': {'zh-CN': '豆瓣电影 - 灾难 - 高分经典', 'zh-TW': '豆瓣電影 - 災難 - 高分經典', 'en': 'Douban Movies - Disaster - Classics'},
- '8648588': {'zh-CN': '豆瓣电影 - 西部 - 高分经典', 'zh-TW': '豆瓣電影 - 西部 - 高分經典', 'en': 'Douban Movies - Western - Classics'},
  '8648593': {'zh-CN': '豆瓣电影 - 古装 - 高分经典',
              'zh-TW': '豆瓣電影 - 古裝 - 高分經典',
              'en': 'Douban Movies - Period & Costume - Classics'},
+ '8647708': {'zh-CN': '豆瓣电影 - 运动 - Top 20', 'zh-TW': '豆瓣電影 - 運動 - Top 20', 'en': 'Douban Movies - Sports - Top 20'},
  '8648594': {'zh-CN': '豆瓣电影 - 运动 - 高分经典', 'zh-TW': '豆瓣電影 - 運動 - 高分經典', 'en': 'Douban Movies - Sports - Classics'},
- '8648595': {'zh-CN': '豆瓣电影 - 喜剧 - 冷门佳作', 'zh-TW': '豆瓣電影 - 喜劇 - 冷門佳作', 'en': 'Douban Movies - Comedy - Niche'},
- '8648596': {'zh-CN': '豆瓣电影 - 爱情 - 冷门佳作', 'zh-TW': '豆瓣電影 - 愛情 - 冷門佳作', 'en': 'Douban Movies - Romance - Niche'},
- '8648597': {'zh-CN': '豆瓣电影 - 动作 - 冷门佳作', 'zh-TW': '豆瓣電影 - 動作 - 冷門佳作', 'en': 'Douban Movies - Action - Niche'},
- '8648598': {'zh-CN': '豆瓣电影 - 科幻 - 冷门佳作', 'zh-TW': '豆瓣電影 - 科幻 - 冷門佳作', 'en': 'Douban Movies - Sci-Fi - Niche'},
- '8648599': {'zh-CN': '豆瓣电影 - 动画 - 冷门佳作', 'zh-TW': '豆瓣電影 - 動畫 - 冷門佳作', 'en': 'Douban Movies - Animation - Niche'},
- '8648600': {'zh-CN': '豆瓣电影 - 悬疑 - 冷门佳作', 'zh-TW': '豆瓣電影 - 懸疑 - 冷門佳作', 'en': 'Douban Movies - Mystery - Niche'},
- '8648601': {'zh-CN': '豆瓣电影 - 犯罪 - 冷门佳作', 'zh-TW': '豆瓣電影 - 犯罪 - 冷門佳作', 'en': 'Douban Movies - Crime - Niche'},
- '8648602': {'zh-CN': '豆瓣电影 - 惊悚 - 冷门佳作', 'zh-TW': '豆瓣電影 - 驚悚 - 冷門佳作', 'en': 'Douban Movies - Thriller - Niche'},
- '8648603': {'zh-CN': '豆瓣电影 - 冒险 - 冷门佳作', 'zh-TW': '豆瓣電影 - 冒險 - 冷門佳作', 'en': 'Douban Movies - Adventure - Niche'},
- '8648604': {'zh-CN': '豆瓣电影 - 音乐 - 冷门佳作', 'zh-TW': '豆瓣電影 - 音樂 - 冷門佳作', 'en': 'Douban Movies - Music - Niche'},
- '8648605': {'zh-CN': '豆瓣电影 - 历史 - 冷门佳作', 'zh-TW': '豆瓣電影 - 歷史 - 冷門佳作', 'en': 'Douban Movies - History - Niche'},
- '8648606': {'zh-CN': '豆瓣电影 - 奇幻 - 冷门佳作', 'zh-TW': '豆瓣電影 - 奇幻 - 冷門佳作', 'en': 'Douban Movies - Fantasy - Niche'},
- '8648607': {'zh-CN': '豆瓣电影 - 恐怖 - 冷门佳作', 'zh-TW': '豆瓣電影 - 恐怖 - 冷門佳作', 'en': 'Douban Movies - Horror - Niche'},
- '8648608': {'zh-CN': '豆瓣电影 - 战争 - 冷门佳作', 'zh-TW': '豆瓣電影 - 戰爭 - 冷門佳作', 'en': 'Douban Movies - War - Niche'},
- '8648609': {'zh-CN': '豆瓣电影 - 传记 - 冷门佳作', 'zh-TW': '豆瓣電影 - 傳記 - 冷門佳作', 'en': 'Douban Movies - Biography - Niche'},
- '8648610': {'zh-CN': '豆瓣电影 - 歌舞 - 冷门佳作', 'zh-TW': '豆瓣電影 - 歌舞 - 冷門佳作', 'en': 'Douban Movies - Musical - Niche'},
- '8648611': {'zh-CN': '豆瓣电影 - 武侠 - 冷门佳作', 'zh-TW': '豆瓣電影 - 武俠 - 冷門佳作', 'en': 'Douban Movies - Wuxia - Niche'},
- '8648612': {'zh-CN': '豆瓣电影 - 情色 - 冷门佳作', 'zh-TW': '豆瓣電影 - 情色 - 冷門佳作', 'en': 'Douban Movies - Erotica - Niche'},
- '8648613': {'zh-CN': '豆瓣电影 - 灾难 - 冷门佳作', 'zh-TW': '豆瓣電影 - 災難 - 冷門佳作', 'en': 'Douban Movies - Disaster - Niche'},
- '8648802': {'zh-CN': 'LB Top 500 Films', 'zh-TW': 'LB Top 500 Films', 'en': 'LB Top 500 Films'},
- '8648821': {'zh-CN': 'TSPDT - 1000 Greatest Films',
-             'zh-TW': 'TSPDT - 1000 Greatest Films',
-             'en': 'TSPDT - 1000 Greatest Films'},
- '8648843': {'zh-CN': '奥斯卡历届最佳影片', 'zh-TW': '奧斯卡歷屆最佳影片', 'en': 'Oscar Winning Films: Best Picture'},
- '8648844': {'zh-CN': '戛纳电影节金棕榈奖', 'zh-TW': '戛納電影節金棕櫚獎', 'en': "Cannes Film Festival Palme d'Or"},
- '8648848': {'zh-CN': '英国电影学院奖最佳影片', 'zh-TW': '英國電影學院獎最佳影片', 'en': 'BAFTA Award for Best Film'},
- '8648849': {'zh-CN': '金球奖最佳剧情片', 'zh-TW': '金球獎最佳劇情片', 'en': 'Golden Globe Best Drama'},
- '8648850': {'zh-CN': '金球奖最佳音乐/喜剧片', 'zh-TW': '金球獎最佳音樂/喜劇片', 'en': 'Golden Globe Best Musical/Comedy'},
- '8648851': {'zh-CN': '独立精神奖最佳长片', 'zh-TW': '獨立精神獎最佳長片', 'en': 'Indie Spirit Award for Best Feature'},
- '8648852': {'zh-CN': '柏林电影节金熊奖', 'zh-TW': '柏林電影節金熊獎', 'en': 'Berlinale Film Festival Golden Bear'},
- '8648854': {'zh-CN': '威尼斯电影节金狮奖', 'zh-TW': '威尼斯電影節金獅獎', 'en': 'Venice Film Festival Golden Lion'},
- '8648855': {'zh-CN': '多伦多电影节人民选择奖', 'zh-TW': '多倫多電影節人民選擇獎', 'en': 'Toronto Film Festival Audience Award'},
- '8649029': {'zh-CN': '1001 Movies You Must See Before You Die',
-             'zh-TW': '1001 Movies You Must See Before You Die',
-             'en': '1001 Movies You Must See Before You Die'},
- '8649041': {'zh-CN': 'AFI Top 100 (2007)', 'zh-TW': 'AFI Top 100 (2007)', 'en': 'AFI Top 100 (2007)'},
- '8649050': {'zh-CN': 'S&S Critics - Greatest Films',
-             'zh-TW': 'S&S Critics - Greatest Films',
-             'en': 'S&S Critics - Greatest Films'},
- '8649058': {'zh-CN': 'S&S Directors - Greatest Films',
-             'zh-TW': 'S&S Directors - Greatest Films',
-             'en': 'S&S Directors - Greatest Films'},
- '8649108': {'zh-CN': 'Criterion Collection', 'zh-TW': 'Criterion Collection', 'en': 'Criterion Collection'},
- '8649217': {'zh-CN': 'Every A24 Film', 'zh-TW': 'Every A24 Film', 'en': 'Every A24 Film'},
- '8649218': {'zh-CN': 'Every NEON Film', 'zh-TW': 'Every NEON Film', 'en': 'Every NEON Film'},
- '8649219': {'zh-CN': "Roger Ebert's Great Movies",
-             'zh-TW': "Roger Ebert's Great Movies",
-             'en': "Roger Ebert's Great Movies"},
- '8649220': {'zh-CN': 'Every MUBI Film', 'zh-TW': 'Every MUBI Film', 'en': 'Every MUBI Film'},
- '8649224': {'zh-CN': 'LB Top 250 Films with the Most Fans',
-             'zh-TW': 'LB Top 250 Films with the Most Fans',
-             'en': 'LB Top 250 Films with the Most Fans'},
- '8649225': {'zh-CN': 'LB Top 250 Animated Films',
-             'zh-TW': 'LB Top 250 Animated Films',
-             'en': 'LB Top 250 Animated Films'},
- '8649231': {'zh-CN': 'LB Top 250 Documentary Films',
-             'zh-TW': 'LB Top 250 Documentary Films',
-             'en': 'LB Top 250 Documentary Films'},
- '8701141': {'zh-CN': 'NYT - 100 Best Movies of the 21st Century (2025)',
-             'zh-TW': 'NYT - 100 Best Movies of the 21st Century (2025)',
-             'en': 'NYT - 100 Best Movies of the 21st Century (2025)'},
- '8701142': {'zh-CN': 'NYT - 100 Best TV Shows of the 21st Century (2026)',
-             'zh-TW': 'NYT - 100 Best TV Shows of the 21st Century (2026)',
-             'en': 'NYT - 100 Best TV Shows of the 21st Century (2026)'},
+ '8647709': {'zh-CN': '豆瓣电影 - 黑色电影 - Top 20',
+             'zh-TW': '豆瓣電影 - 黑色電影 - Top 20',
+             'en': 'Douban Movies - Film Noir - Top 20'},
  '8702683': {'zh-CN': '豆瓣电视剧 - 大陆剧 - 近期热门',
              'zh-TW': '豆瓣電視劇 - 大陸劇 - 近期熱門',
              'en': 'Douban TV - Mainland China - Trending'},
  '8702684': {'zh-CN': '豆瓣电视剧 - 大陆剧 - 高分经典',
              'zh-TW': '豆瓣電視劇 - 大陸劇 - 高分經典',
              'en': 'Douban TV - Mainland China - Classics'},
- '8702685': {'zh-CN': '豆瓣电视剧 - 大陆剧 - 冷门佳作', 'zh-TW': '豆瓣電視劇 - 大陸劇 - 冷門佳作', 'en': 'Douban TV - Mainland China - Niche'},
+ '8702685': {'zh-CN': '豆瓣电视剧 - 大陆剧 - 冷门佳作',
+             'zh-TW': '豆瓣電視劇 - 大陸劇 - 冷門佳作',
+             'en': 'Douban TV - Mainland China - Niche'},
  '8702686': {'zh-CN': '豆瓣电视剧 - 美剧 - 近期热门', 'zh-TW': '豆瓣電視劇 - 美劇 - 近期熱門', 'en': 'Douban TV - US - Trending'},
  '8702687': {'zh-CN': '豆瓣电视剧 - 美剧 - 高分经典', 'zh-TW': '豆瓣電視劇 - 美劇 - 高分經典', 'en': 'Douban TV - US - Classics'},
  '8702688': {'zh-CN': '豆瓣电视剧 - 美剧 - 冷门佳作', 'zh-TW': '豆瓣電視劇 - 美劇 - 冷門佳作', 'en': 'Douban TV - US - Niche'},
@@ -582,48 +719,81 @@ LIST_NAMES = {'8647021': {'zh-CN': 'IMDb Top 250 Movies', 'zh-TW': 'IMDb Top 250
  '8702696': {'zh-CN': '豆瓣电视剧 - 韩剧 - 冷门佳作', 'zh-TW': '豆瓣電視劇 - 韓劇 - 冷門佳作', 'en': 'Douban TV - South Korea - Niche'},
  '8702697': {'zh-CN': '豆瓣电视剧 - 港剧 - 高分经典', 'zh-TW': '豆瓣電視劇 - 港劇 - 高分經典', 'en': 'Douban TV - Hong Kong - Classics'},
  '8702698': {'zh-CN': '豆瓣电视剧 - 港剧 - 冷门佳作', 'zh-TW': '豆瓣電視劇 - 港劇 - 冷門佳作', 'en': 'Douban TV - Hong Kong - Niche'},
- '8702699': {'zh-CN': '豆瓣电视剧 - 台剧 - 高分经典', 'zh-TW': '豆瓣電視劇 - 臺劇 - 高分經典', 'en': 'Douban TV - Taiwan, China - Classics'},
+ '8702699': {'zh-CN': '豆瓣电视剧 - 台剧 - 高分经典',
+             'zh-TW': '豆瓣電視劇 - 臺劇 - 高分經典',
+             'en': 'Douban TV - Taiwan, China - Classics'},
  '8702700': {'zh-CN': '豆瓣电视剧 - 台剧 - 冷门佳作', 'zh-TW': '豆瓣電視劇 - 臺劇 - 冷門佳作', 'en': 'Douban TV - Taiwan, China - Niche'},
  '8702701': {'zh-CN': '豆瓣电视剧 - 泰剧 - 冷门佳作', 'zh-TW': '豆瓣電視劇 - 泰劇 - 冷門佳作', 'en': 'Douban TV - Thailand - Niche'},
  '8702702': {'zh-CN': '豆瓣电视剧 - 欧洲剧 - 近期热门', 'zh-TW': '豆瓣電視劇 - 歐洲劇 - 近期熱門', 'en': 'Douban TV - Europe - Trending'},
  '8702703': {'zh-CN': '豆瓣电视剧 - 欧洲剧 - 高分经典', 'zh-TW': '豆瓣電視劇 - 歐洲劇 - 高分經典', 'en': 'Douban TV - Europe - Classics'},
- '8702704': {'zh-CN': '豆瓣电视剧 - 动画剧集 - 高分经典', 'zh-TW': '豆瓣電視劇 - 動畫劇集 - 高分經典', 'en': 'Douban TV - Animation - Classics'},
- '8706223': {'zh-CN': 'TMDB - 热门电影榜', 'zh-TW': 'TMDB - 熱門電影榜', 'en': 'TMDB - Popular Movies'},
- '8706224': {'zh-CN': 'TMDB - 热门剧集榜', 'zh-TW': 'TMDB - 熱門劇集榜', 'en': 'TMDB - Popular TV Shows'},
- '8706225': {'zh-CN': 'TMDB - 本周趋势电影榜', 'zh-TW': 'TMDB - 本週趨勢電影榜', 'en': 'TMDB - Trending Movies This Week'},
- '8706226': {'zh-CN': 'TMDB - 本周趋势剧集榜', 'zh-TW': 'TMDB - 本週趨勢劇集榜', 'en': 'TMDB - Trending TV Shows This Week'},
- '8714314': {'zh-CN': 'LB Top 250 Action Films', 'zh-TW': 'LB Top 250 Action Films', 'en': 'LB Top 250 Action Films'},
- '8714315': {'zh-CN': 'LB Top 250 Biographical Films',
-             'zh-TW': 'LB Top 250 Biographical Films',
-             'en': 'LB Top 250 Biographical Films'},
- '8714316': {'zh-CN': 'LB Top 250 Crime Films', 'zh-TW': 'LB Top 250 Crime Films', 'en': 'LB Top 250 Crime Films'},
- '8714317': {'zh-CN': 'LB Top 100 Film Noir Films',
-             'zh-TW': 'LB Top 100 Film Noir Films',
-             'en': 'LB Top 100 Film Noir Films'},
- '8714318': {'zh-CN': 'LB Top 250 Horror Films', 'zh-TW': 'LB Top 250 Horror Films', 'en': 'LB Top 250 Horror Films'},
- '8714319': {'zh-CN': 'LB Top 100 Live-Action Fantasy Films',
-             'zh-TW': 'LB Top 100 Live-Action Fantasy Films',
-             'en': 'LB Top 100 Live-Action Fantasy Films'},
- '8714320': {'zh-CN': 'LB Top 250 Musical Films',
-             'zh-TW': 'LB Top 250 Musical Films',
-             'en': 'LB Top 250 Musical Films'},
- '8714322': {'zh-CN': 'LB Top 250 Mystery Films',
-             'zh-TW': 'LB Top 250 Mystery Films',
-             'en': 'LB Top 250 Mystery Films'},
- '8714328': {'zh-CN': 'LB Top 250 Romantic Comedy Films',
-             'zh-TW': 'LB Top 250 Romantic Comedy Films',
-             'en': 'LB Top 250 Romantic Comedy Films'},
- '8714330': {'zh-CN': 'LB Top 250 Science Fiction Films',
-             'zh-TW': 'LB Top 250 Science Fiction Films',
-             'en': 'LB Top 250 Science Fiction Films'},
- '8714333': {'zh-CN': 'LB Top 100 Sports Films', 'zh-TW': 'LB Top 100 Sports Films', 'en': 'LB Top 100 Sports Films'},
- '8714334': {'zh-CN': 'LB Top 250 War Films', 'zh-TW': 'LB Top 250 War Films', 'en': 'LB Top 250 War Films'},
- '8714335': {'zh-CN': 'LB Top 100 Western Films',
-             'zh-TW': 'LB Top 100 Western Films',
-             'en': 'LB Top 100 Western Films'},
- '8714340': {'zh-CN': 'Harvard Film PhD Program',
-             'zh-TW': 'Harvard Film PhD Program',
-             'en': 'Harvard Film PhD Program'}}
+ '8702704': {'zh-CN': '豆瓣电视剧 - 动画剧集 - 高分经典',
+             'zh-TW': '豆瓣電視劇 - 動畫劇集 - 高分經典',
+             'en': 'Douban TV - Animation - Classics'},
+ '8648547': {'zh-CN': '豆瓣一周口碑电影榜', 'zh-TW': '豆瓣一週口碑電影榜', 'en': 'Douban Weekly Highly Rated Movies'},
+ '8648548': {'zh-CN': '豆瓣华语口碑剧集榜', 'zh-TW': '豆瓣華語口碑影集榜', 'en': 'Douban Highly Rated Chinese-Language Series'},
+ '8648549': {'zh-CN': '豆瓣全球口碑剧集榜', 'zh-TW': '豆瓣全球口碑影集榜', 'en': 'Douban Highly Rated Global Series'},
+ '8648550': {'zh-CN': '豆瓣实时热门电影榜', 'zh-TW': '豆瓣即時熱門電影榜', 'en': 'Douban Real-Time Popular Movies'},
+ '8648551': {'zh-CN': '豆瓣实时热门电视榜', 'zh-TW': '豆瓣即時熱門電視榜', 'en': 'Douban Real-Time Popular TV Shows'},
+ '8706223': {'zh-CN': 'TMDB 热门电影榜', 'zh-TW': 'TMDB 熱門電影榜', 'en': 'TMDB Popular Movies'},
+ '8706224': {'zh-CN': 'TMDB 热门剧集榜', 'zh-TW': 'TMDB 熱門影集榜', 'en': 'TMDB Popular TV Shows'},
+ '8706225': {'zh-CN': 'TMDB 本周趋势电影榜', 'zh-TW': 'TMDB 本週趨勢電影榜', 'en': 'TMDB Trending Movies This Week'},
+ '8706226': {'zh-CN': 'TMDB 本周趋势剧集榜', 'zh-TW': 'TMDB 本週趨勢影集榜', 'en': 'TMDB Trending TV Shows This Week'},
+ '8649029': {'zh-CN': '人生必看的 1001 部电影', 'zh-TW': '人生必看的 1001 部電影', 'en': '1001 Movies You Must See Before You Die'},
+ '8649108': {'zh-CN': 'Criterion Collection（标准收藏）',
+             'zh-TW': 'Criterion Collection（標準收藏）',
+             'en': 'The Criterion Collection'}}
+
+# Retain previously used collection names when changing language or updating the script.
+LIST_LEGACY_NAMES = {'8648802': ['LB Top 500 Films'],
+ '8649224': ['LB Top 250 Films with the Most Fans'],
+ '8647023': ['Douban Movies Top 250'],
+ '8649050': ['S&S Critics - Greatest Films'],
+ '8649058': ['S&S Directors - Greatest Films'],
+ '8648821': ['TSPDT - 1000 Greatest Films'],
+ '8649041': ['AFI Top 100 (2007)'],
+ '8649219': ["Roger Ebert's Great Movies"],
+ '8701141': ['NYT - 100 Best Movies of the 21st Century (2025)'],
+ '8701142': ['NYT - 100 Best TV Shows of the 21st Century (2026)'],
+ '8648843': ['奥斯卡历届最佳影片', '奧斯卡歷屆最佳影片', 'Oscar Winning Films: Best Picture'],
+ '8648844': ['戛納電影節金棕櫚獎', "Cannes Film Festival Palme d'Or"],
+ '8648854': ['威尼斯電影節金獅獎', 'Venice Film Festival Golden Lion'],
+ '8648852': ['柏林電影節金熊獎', 'Berlinale Film Festival Golden Bear'],
+ '8648848': ['BAFTA Award for Best Film'],
+ '8648849': ['Golden Globe Best Drama'],
+ '8648850': ['金球奖最佳音乐/喜剧片', '金球獎最佳音樂/喜劇片', 'Golden Globe Best Musical/Comedy'],
+ '8648855': ['多伦多电影节人民选择奖', '多倫多電影節人民選擇獎', 'Toronto Film Festival Audience Award'],
+ '8648851': ['独立精神奖最佳长片', '獨立精神獎最佳長片', 'Indie Spirit Award for Best Feature'],
+ '8714314': ['LB Top 250 Action Films'],
+ '8649225': ['LB Top 250 Animated Films'],
+ '8714315': ['LB Top 250 Biographical Films'],
+ '8714316': ['LB Top 250 Crime Films'],
+ '8649231': ['LB Top 250 Documentary Films'],
+ '8714317': ['LB Top 100 Film Noir Films'],
+ '8714318': ['LB Top 250 Horror Films'],
+ '8714319': ['LB Top 100 Live-Action Fantasy Films'],
+ '8714320': ['LB Top 250 Musical Films'],
+ '8714322': ['LB Top 250 Mystery Films'],
+ '8714328': ['LB Top 250 Romantic Comedy Films'],
+ '8714330': ['LB Top 250 Science Fiction Films'],
+ '8714333': ['LB Top 100 Sports Films'],
+ '8714334': ['LB Top 250 War Films'],
+ '8714335': ['LB Top 100 Western Films'],
+ '8648547': ['豆瓣 - 一周口碑电影榜', '豆瓣 - 一週口碑電影榜', 'Douban - Weekly Highly Rated Movies'],
+ '8648548': ['豆瓣 - 华语口碑剧集榜', '豆瓣 - 華語口碑劇集榜', 'Douban - Highly Rated Chinese Series'],
+ '8648549': ['豆瓣 - 全球口碑剧集榜', '豆瓣 - 全球口碑劇集榜', 'Douban - Highly Rated Global Series'],
+ '8648550': ['豆瓣 - 实时热门电影榜', '豆瓣 - 實時熱門電影榜', 'Douban - Real-time Hot Movies'],
+ '8648551': ['豆瓣 - 实时热门电视榜', '豆瓣 - 實時熱門電視榜', 'Douban - Real-time Hot TV Shows'],
+ '8706223': ['TMDB - 热门电影榜', 'TMDB - 熱門電影榜', 'TMDB - Popular Movies'],
+ '8706224': ['TMDB - 热门剧集榜', 'TMDB - 熱門劇集榜', 'TMDB - Popular TV Shows'],
+ '8706225': ['TMDB - 本周趋势电影榜', 'TMDB - 本週趨勢電影榜', 'TMDB - Trending Movies This Week'],
+ '8706226': ['TMDB - 本周趋势剧集榜', 'TMDB - 本週趨勢劇集榜', 'TMDB - Trending TV Shows This Week'],
+ '8649108': ['Criterion Collection']}
+
+RETIRED_LIST_NAMES = {
+    "8649217": "Every A24 Film",
+    "8649218": "Every NEON Film",
+    "8649220": "Every MUBI Film",
+}
 
 # 多语言文案：以英文为键，按 zh-CN / zh-TW / en 保存译文；保持 {占位符} 一致。
 # 多語言文案：以英文為鍵，按 zh-CN / zh-TW / en 保存譯文；保持 {佔位符} 一致。
@@ -727,12 +897,12 @@ MESSAGES = {'\n[Notification preview] Title: {v0}\nContent:\n{v1}': {'zh-CN': '\
  'Temporary collection deletion not confirmed; new collection not created': {'zh-CN': '未确认历史临时合集已删除，不创建新合集',
                                                                                'zh-TW': '未確認歷史臨時合集已刪除，不建立新合集',
                                                                                'en': 'Temporary collection deletion not confirmed; new collection not created'},
- 'Temporary collections deleted: {count}': {'zh-CN': '已删除历史临时合集：{count} 个',
-                                              'zh-TW': '已刪除歷史臨時合集：{count} 個',
-                                              'en': 'Temporary collections deleted: {count}'},
- 'Temporary collection deletion not confirmed: {id}': {'zh-CN': '未确认历史临时合集已删除：{id}',
-                                                       'zh-TW': '未確認歷史臨時合集已刪除：{id}',
-                                                       'en': 'Temporary collection deletion not confirmed: {id}'},
+ 'Stale collections deleted: {count}': {'zh-CN': '已删除旧合集：{count} 个',
+                                        'zh-TW': '已刪除舊合集：{count} 個',
+                                        'en': 'Stale collections deleted: {count}'},
+ 'Stale collection deletion not confirmed: {id}': {'zh-CN': '未确认旧合集已删除：{id}',
+                                                   'zh-TW': '未確認舊合集已刪除：{id}',
+                                                   'en': 'Stale collection deletion not confirmed: {id}'},
  'Emby user list is empty; keeping the old collection': {'zh-CN': 'Emby 用户列表为空，保留旧合集',
                                                          'zh-TW': 'Emby 用戶列表爲空，保留舊合集',
                                                          'en': 'Emby user list is empty; keeping the old collection'},
@@ -742,12 +912,10 @@ MESSAGES = {'\n[Notification preview] Title: {v0}\nContent:\n{v1}': {'zh-CN': '\
  'Collection sync failed: {name} ({error})': {'zh-CN': '合集同步失败：{name}（{error}）',
                                               'zh-TW': '合集同步失敗：{name}（{error}）',
                                               'en': 'Collection sync failed: {name} ({error})'},
- 'Historical temporary collection cleanup': {'zh-CN': '历史临时合集清理',
-                                              'zh-TW': '歷史臨時合集清理',
-                                              'en': 'Historical temporary collection cleanup'},
- 'Temporary collection cleanup failed: {id} ({error})': {'zh-CN': '临时合集清理失败：{id}（{error}）',
-                                                         'zh-TW': '臨時合集清理失敗：{id}（{error}）',
-                                                         'en': 'Temporary collection cleanup failed: {id} ({error})'},
+ 'Stale collection cleanup': {'zh-CN': '旧合集清理', 'zh-TW': '舊合集清理', 'en': 'Stale collection cleanup'},
+ 'Stale collection cleanup failed: {id} ({error})': {'zh-CN': '旧合集清理失败：{id}（{error}）',
+                                                    'zh-TW': '舊合集清理失敗：{id}（{error}）',
+                                                    'en': 'Stale collection cleanup failed: {id} ({error})'},
  'Incomplete TMDb list pagination: {id}': {'zh-CN': 'TMDb 榜单分页不完整：{id}',
                                            'zh-TW': 'TMDb 榜單分頁不完整：{id}',
                                            'en': 'Incomplete TMDb list pagination: {id}'},
@@ -1360,25 +1528,73 @@ except ImportError:
         print(tr('\n[Notification preview] Title: {v0}\nContent:\n{v1}', v0=title, v1=content))
 
 
+BUILT_IN_LANGUAGES = ("zh-CN", "zh-TW", "en")
+CATALOG_LANGUAGES = (
+    "ar", "ca", "cs", "da", "de", "el", "es", "fi", "fr", "he", "hr", "hu", "id", "it", "ja",
+    "ko", "lt", "ms", "nb", "nl", "pl", "pt-BR", "ro", "ru", "sk", "sv", "th", "tr", "uk", "vi",
+)
+CATALOG_FILENAME = "localization.json"
+
+
+def message_language():
+    return LANGUAGE if LANGUAGE in BUILT_IN_LANGUAGES else "en"
+
+
 def tr(message, **values):
     translations = MESSAGES.get(message, {})
-    template = translations.get(LANGUAGE, message)
+    template = translations.get(message_language(), message)
     return template.format(**values) if values else template
 
 
 DEFAULT_LIST_NAMES = {str(ident): names.get("zh-CN") for ident, names in LIST_NAMES.items()}
 
 
-def localize_list_names():
+def read_catalog_names():
+    path = Path(__file__).with_name(CATALOG_FILENAME)
+    required = LANGUAGE not in BUILT_IN_LANGUAGES
+    try:
+        with path.open("rb") as file:
+            data = file.read(2_000_001)
+        if len(data) > 2_000_000:
+            raise ValueError("The catalog is too large")
+        translations = json.loads(data)
+        if not isinstance(translations, dict) or not translations:
+            raise ValueError("Expected list localizations")
+        names = {}
+        for ident, entry in translations.items():
+            translated = entry.get("names") if isinstance(entry, dict) else None
+            if (
+                not ident.isascii() or not ident.isdecimal()
+                or not isinstance(translated, dict)
+                or not all(isinstance(value, str) and value.strip() for value in translated.values())
+            ):
+                raise ValueError(f"Invalid list translations for {ident}")
+            names[ident] = translated
+        if required:
+            for item in CUSTOM_LISTS + DOUBAN_GENRE_LISTS + DOUBAN_TV_LISTS:
+                ident = str(item["id"])
+                if ident in LIST_NAMES and LANGUAGE not in names.get(ident, {}):
+                    raise ValueError(f"Missing {LANGUAGE} translation for list {ident}")
+        return names
+    except (OSError, ValueError) as error:
+        if required:
+            raise ValueError(f"Language {LANGUAGE} requires a valid {CATALOG_FILENAME} next to this script: {error}") from error
+        return {}
+
+
+def localize_list_names(catalog_names=None):
+    catalog_names = catalog_names or {}
     for item in CUSTOM_LISTS + DOUBAN_GENRE_LISTS + DOUBAN_TV_LISTS:
         ident = str(item["id"])
         default = DEFAULT_LIST_NAMES.get(ident)
         names = LIST_NAMES.get(ident, {})
+        translated = catalog_names.get(ident, {})
         # Only translate bundled names, never override a user-supplied collection name.
-        if default and item["name"] in [default] + list(names.values()):
-            old = OLD_COLLECTION_NAMES.get(default, [])
-            item["name"] = names.get(LANGUAGE, default)
-            OLD_COLLECTION_NAMES[item["name"]] = list(dict.fromkeys([default] + list(names.values()) + old))
+        known_names = [default, *names.values(), *LIST_LEGACY_NAMES.get(ident, []), *translated.values()]
+        if default and item["name"] in known_names:
+            old = [alias for name in known_names for alias in OLD_COLLECTION_NAMES.get(name, [])]
+            item["name"] = names.get(LANGUAGE, translated.get(LANGUAGE, default))
+            OLD_COLLECTION_NAMES[item["name"]] = list(dict.fromkeys(known_names + old))
     for kind in ("Movie", "Series"):
         name = country_collection_name(None, kind)
         message = 'Chinese Movies' if kind == "Movie" else 'Chinese TV Shows'
@@ -1433,9 +1649,9 @@ class SafeSession(requests.Session):
 
 
 def initialize():
-    global LANGUAGE, PROXIES, session, EMBY_URL, MP_URL, COUNTRY_CODES
-    if LANGUAGE not in ("zh-CN", "zh-TW", "en"):
-        raise ValueError("LANGUAGE: zh-CN / zh-TW / en")
+    global PROXIES, session, EMBY_URL, MP_URL, COUNTRY_CODES
+    if LANGUAGE not in BUILT_IN_LANGUAGES + CATALOG_LANGUAGES:
+        raise ValueError(f"Unsupported LANGUAGE: {LANGUAGE}. See the supported codes in the README.")
     for key in ("FAVORITES_ENABLE", "MP_ENABLE", "USE_PROXY", "EMBY_VERIFY_SSL", "MP_VERIFY_SSL"):
         if type(globals()[key]) is not bool:
             raise ValueError(f"{key}: true / false")
@@ -1489,7 +1705,7 @@ def initialize():
             seen.add(ident)
     globals()["MP_EXCLUDE_MOVIE_IDS"] = {str(i) for i in MP_EXCLUDE_MOVIE_IDS}
     globals()["MP_EXCLUDE_SERIES_IDS"] = {str(i) for i in MP_EXCLUDE_SERIES_IDS}
-    localize_list_names()
+    localize_list_names(read_catalog_names())
     PROXIES = {"http": PROXY_URL, "https": PROXY_URL} if USE_PROXY else None
     session = SafeSession()
     retry = Retry(total=3, backoff_factor=1, status_forcelist=[429, 500, 502, 503, 504],
@@ -1717,11 +1933,13 @@ def temporary_collection_base(name):
 
 
 def cleanup_stale_sync_collections():
-    'Delete old BoxSets whose names match the exact timestamp suffix from the old script.'
+    'Delete retired list collections and temporary BoxSets left by the old script.'
     managed_names = managed_collection_names()
+    configured_ids = {str(lst["id"]) for lst in CUSTOM_LISTS + DOUBAN_GENRE_LISTS + DOUBAN_TV_LISTS}
+    retired_names = {name for ident, name in RETIRED_LIST_NAMES.items() if ident not in configured_ids}
     candidates = [col for col in get_emby_items("BoxSet", fields="")
                   if col.get("Type") == "BoxSet" and col["Name"] not in managed_names
-                  and temporary_collection_base(col["Name"])]
+                  and (col["Name"] in retired_names or temporary_collection_base(col["Name"]))]
     if not candidates:
         return True
     accepted = set()
@@ -1733,12 +1951,12 @@ def cleanup_stale_sync_collections():
             response.raise_for_status()
             accepted.add(col["Id"])
         except Exception as error:
-            print(tr('Temporary collection cleanup failed: {id} ({error})', id=col["Id"], error=safe_text(error)))
+            print(tr('Stale collection cleanup failed: {id} ({error})', id=col["Id"], error=safe_text(error)))
     remaining = {col["Id"] for col in get_emby_items("BoxSet", fields="")} if accepted else set()
     for item_id in sorted(accepted & remaining):
-        print(tr('Temporary collection deletion not confirmed: {id}', id=item_id))
+        print(tr('Stale collection deletion not confirmed: {id}', id=item_id))
     deleted = len(accepted - remaining)
-    print(tr('Temporary collections deleted: {count}', count=deleted))
+    print(tr('Stale collections deleted: {count}', count=deleted))
     return deleted == len(candidates)
 
 
@@ -1881,7 +2099,8 @@ def fetch_tmdb_list_data(list_id):
     items, description, seen = [], "", set()
     page, version, expected_total = 1, 3, None
     while True:
-        params = {"api_key": TMDB_API_KEY, "language": "en-US" if LANGUAGE == "en" else LANGUAGE, "page": page}
+        locale = message_language()
+        params = {"api_key": TMDB_API_KEY, "language": "en-US" if locale == "en" else locale, "page": page}
         headers = {}
         if version == 4:
             params.pop("api_key")
@@ -2232,7 +2451,7 @@ def country_display_name(source, language=None):
     labels = COUNTRY_LABELS.get(normalize_country_code(source))
     if labels is None:
         return str(source).strip()
-    return labels[("zh-CN", "zh-TW", "en").index(language or LANGUAGE)]
+    return labels[BUILT_IN_LANGUAGES.index(language or message_language())]
 
 
 def country_collection_name(code, item_type):
@@ -2240,7 +2459,7 @@ def country_collection_name(code, item_type):
         return tr('Chinese Movies') if item_type == "Movie" else tr('Chinese TV Shows')
     label = country_display_name(code)
     kind = tr('Movies') if item_type == "Movie" else tr('TV Shows')
-    return f"{label}{' ' if LANGUAGE == 'en' else ''}{kind}"
+    return f"{label}{' ' if message_language() == 'en' else ''}{kind}"
 
 
 def country_cache_path():
@@ -2400,9 +2619,9 @@ def process():
     
     process_country_collections(all_movies, all_series)
 
-    # Remove old script-generated temporary BoxSets, including lists no longer configured.
+    # Remove retired list collections and old script-generated temporary BoxSets.
     if not cleanup_stale_sync_collections():
-        sync_stats["failed_lists"].append(tr('Historical temporary collection cleanup'))
+        sync_stats["failed_lists"].append(tr('Stale collection cleanup'))
 
     # Stage 4: repair missing collection, movie, and TV posters.
     fix_missing_collection_posters()
