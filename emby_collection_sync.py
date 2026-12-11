@@ -813,6 +813,8 @@ MESSAGES = {'\n[Notification preview] Title: {v0}\nContent:\n{v1}': {'zh-CN': '\
                                         'zh-TW': '榜單配置無效：{name}',
                                         'en': 'Invalid list configuration: {name}'},
  'Duplicate list: {name}': {'zh-CN': '重复榜单：{name}', 'zh-TW': '重複榜單：{name}', 'en': 'Duplicate list: {name}'},
+ 'Duplicate collection names: {first} and {second}': {'zh-CN': '合集名称重复：{first} 与 {second}',
+                                                       'zh-TW': '合集名稱重複：{first} 與 {second}'},
  'Invalid Emby user response': {'zh-CN': 'Emby 用户列表格式异常', 'zh-TW': 'Emby 用戶列表格式異常', 'en': 'Invalid Emby user response'},
  'Incomplete Emby library pagination': {'zh-CN': 'Emby 媒体库分页不完整',
                                         'zh-TW': 'Emby 媒體庫分頁不完整',
@@ -820,17 +822,16 @@ MESSAGES = {'\n[Notification preview] Title: {v0}\nContent:\n{v1}': {'zh-CN': '\
  '    ⏭️ [{v0}] already has a primary image; skipping': {'zh-CN': '    ⏭️ 【{v0}】已有主封面，跳过修复',
                                                          'zh-TW': '    ⏭️ 【{v0}】已有主封面，跳過修復',
                                                          'en': '    ⏭️ [{v0}] already has a primary image; skipping'},
- '    ⚠️ [{v0}] upload accepted, but primary image not yet confirmed': {'zh-CN': '    ⚠️ 【{v0}】上传已接收，但未确认主封面，稍后检查',
-                                                                        'zh-TW': '    ⚠️ 【{v0}】上傳已接收，但未確認主封面，稍後檢查',
-                                                                        'en': '    ⚠️ [{v0}] upload accepted, but primary image '
-                                                                              'not yet confirmed'},
  '    🖼️ Poster uploaded: {v0}': {'zh-CN': '    🖼️ 已上传海报：{v0}', 'zh-TW': '    🖼️ 已上傳海報：{v0}', 'en': '    🖼️ Poster uploaded: {v0}'},
- '    ⚠️ [{v0}] poster upload rejected, status: {v1}': {'zh-CN': '    ⚠️ 【{v0}】海报推送被拒绝，状态码: {v1}',
-                                                        'zh-TW': '    ⚠️ 【{v0}】海報推送被拒絕，狀態碼: {v1}',
-                                                        'en': '    ⚠️ [{v0}] poster upload rejected, status: {v1}'},
- '    ⚠️ Poster upload error: {v0}': {'zh-CN': '    ⚠️ 海报注入异常: {v0}',
-                                      'zh-TW': '    ⚠️ 海報注入異常: {v0}',
-                                      'en': '    ⚠️ Poster upload error: {v0}'},
+ 'TMDb poster download failed': {'zh-CN': 'TMDb 海报下载失败', 'zh-TW': 'TMDb 海報下載失敗'},
+ 'Emby primary image check failed': {'zh-CN': '检查 Emby 主封面失败', 'zh-TW': '檢查 Emby 主封面失敗'},
+ 'Emby poster upload failed': {'zh-CN': '上传海报到 Emby 失败', 'zh-TW': '上傳海報至 Emby 失敗'},
+ 'Emby primary image verification failed': {'zh-CN': '验证 Emby 主封面失败', 'zh-TW': '驗證 Emby 主封面失敗'},
+ 'Emby accepted the upload but has not confirmed the primary image': {
+     'zh-CN': 'Emby 已接收上传，但尚未确认主封面', 'zh-TW': 'Emby 已接收上傳，但尚未確認主封面'},
+ 'Check access to image.tmdb.org and the proxy settings (USE_PROXY / PROXY_URL)': {
+     'zh-CN': '请检查 image.tmdb.org 的连通性和代理设置（USE_PROXY / PROXY_URL）',
+     'zh-TW': '請檢查 image.tmdb.org 的連線和代理設定（USE_PROXY / PROXY_URL）'},
  'Movies': {'zh-CN': '电影', 'zh-TW': '電影', 'en': 'Movies'},
  'TV Shows': {'zh-CN': '剧集', 'zh-TW': '劇集', 'en': 'TV Shows'},
  '  [Scan] {v0} without primary images: {v1}': {'zh-CN': '  [扫描] 无主封面{v0}: {v1} 部',
@@ -839,7 +840,7 @@ MESSAGES = {'\n[Notification preview] Title: {v0}\nContent:\n{v1}': {'zh-CN': '\
  '  [Skip] {v0}: missing TMDb ID': {'zh-CN': '  [跳过] {v0}，缺少 TMDb ID',
                                     'zh-TW': '  [跳過] {v0}，缺少 TMDb ID',
                                     'en': '  [Skip] {v0}: missing TMDb ID'},
- '{v0} (missing TMDb ID)': {'zh-CN': '{v0}（缺少 TMDb ID）', 'zh-TW': '{v0}（缺少 TMDb ID）', 'en': '{v0} (missing TMDb ID)'},
+ 'Missing TMDb ID': {'zh-CN': '缺少 TMDb ID', 'zh-TW': '缺少 TMDb ID'},
  '  [Skip] {v0}: original-language poster unavailable; check TMDb images or network': {'zh-CN': '  [跳过] {v0}，未获取到原语言海报，请检查 TMDb '
                                                                                                 '图片或网络',
                                                                                        'zh-TW': '  [跳過] {v0}，未獲取到原語言海報，請檢查 TMDb '
@@ -847,9 +848,7 @@ MESSAGES = {'\n[Notification preview] Title: {v0}\nContent:\n{v1}': {'zh-CN': '\
                                                                                        'en': '  [Skip] {v0}: original-language '
                                                                                              'poster unavailable; check TMDb '
                                                                                              'images or network'},
- '{v0} (original-language poster unavailable)': {'zh-CN': '{v0}（未获取到原语言海报）',
-                                                 'zh-TW': '{v0}（未獲取到原語言海報）',
-                                                 'en': '{v0} (original-language poster unavailable)'},
+ 'Original-language poster unavailable': {'zh-CN': '未获取到原语言海报', 'zh-TW': '未獲取到原語言海報'},
  '  [Pending repair] {v0}': {'zh-CN': '  [待修复] {v0}', 'zh-TW': '  [待修復] {v0}', 'en': '  [Pending repair] {v0}'},
  '\n🖼️ Stage 4: Repair missing collection and media posters (excluding list collections)\n': {'zh-CN': '\n'
                                                                                                        '🖼️ 阶段四：合集与影视无封面修复 '
@@ -1116,7 +1115,9 @@ MESSAGES = {'\n[Notification preview] Title: {v0}\nContent:\n{v1}': {'zh-CN': '\
                                      'zh-TW': '\n⚠️ 【MP 訂閱失敗清單】:',
                                      'en': '\n⚠️ [Failed MP subscriptions]:'},
  '\n🖼️⚠️ [Failed poster lookups/uploads]:': {'zh-CN': '\n🖼️⚠️ 【海报获取／上传失败清单】：', 'zh-TW': '\n🖼️⚠️ 【海報取得／上傳失敗清單】：', 'en': '\n🖼️⚠️ [Failed poster lookups/uploads]:'},
- '  • ... {v0} items in total': {'zh-CN': '  • ... 等共 {v0} 个', 'zh-TW': '  • ... 等共 {v0} 個', 'en': '  • ... {v0} items in total'},
+ '  • {reason} · {count} affected': {
+     'zh-CN': '  • {reason} · 共 {count} 项',
+     'zh-TW': '  • {reason} · 共 {count} 項'},
  '\n🛠️ [Repaired posters]:': {'zh-CN': '\n🛠️ 【无封面修复清单】:', 'zh-TW': '\n🛠️ 【無封面修復清單】:', 'en': '\n🛠️ [Repaired posters]:'},
  '[Notification preview]': {'zh-CN': '【即将发送的通知消息预览】', 'zh-TW': '【即將發送的通知消息預覽】', 'en': '[Notification preview]'},
  'Emby collection sync report': {'zh-CN': 'Emby 智能合集整理报告', 'zh-TW': 'Emby 智能合集整理報告', 'en': 'Emby collection sync report'},
@@ -1505,6 +1506,8 @@ import json
 import re
 import sys
 import tempfile
+import unicodedata
+from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit, quote
 
@@ -1584,6 +1587,7 @@ def read_catalog_names():
 
 def localize_list_names(catalog_names=None):
     catalog_names = catalog_names or {}
+    previous_aliases = OLD_COLLECTION_NAMES.copy()
     for item in CUSTOM_LISTS + DOUBAN_GENRE_LISTS + DOUBAN_TV_LISTS:
         ident = str(item["id"])
         default = DEFAULT_LIST_NAMES.get(ident)
@@ -1592,7 +1596,7 @@ def localize_list_names(catalog_names=None):
         # Only translate bundled names, never override a user-supplied collection name.
         known_names = [default, *names.values(), *LIST_LEGACY_NAMES.get(ident, []), *translated.values()]
         if default and item["name"] in known_names:
-            old = [alias for name in known_names for alias in OLD_COLLECTION_NAMES.get(name, [])]
+            old = [alias for name in known_names for alias in previous_aliases.get(name, [])]
             item["name"] = names.get(LANGUAGE, translated.get(LANGUAGE, default))
             OLD_COLLECTION_NAMES[item["name"]] = list(dict.fromkeys(known_names + old))
     for kind in ("Movie", "Series"):
@@ -1612,10 +1616,35 @@ def localize_list_names(catalog_names=None):
             OLD_COLLECTION_NAMES[name] = list(dict.fromkeys(OLD_COLLECTION_NAMES.get(name, []) + aliases))
 
 
+def collection_name_key(name):
+    return unicodedata.normalize("NFC", name.strip().casefold())
+
+
+def configured_collection_names():
+    lists = CUSTOM_LISTS + DOUBAN_GENRE_LISTS + DOUBAN_TV_LISTS
+    return [item["name"] for item in lists] + [
+        country_collection_name(code, kind) for code in COUNTRY_CODES for kind in ("Movie", "Series")
+    ]
+
+
+def validate_collection_names():
+    current = {}
+    claims = {}
+    for name in configured_collection_names():
+        key = collection_name_key(name)
+        if key in current:
+            raise ValueError(tr('Duplicate collection names: {first} and {second}', first=current[key], second=name))
+        current[key] = name
+        for alias in [name, *OLD_COLLECTION_NAMES.get(name, [])]:
+            claims.setdefault(collection_name_key(alias), set()).add(key)
+    return {alias for alias, owners in claims.items() if len(owners) > 1}
+
+
 # Settings are validated at startup, before any network request.
 PROXIES = None
 session = None
 COUNTRY_CACHE = {}
+PROTECTED_COLLECTION_NAMES = set()
 
 
 def safe_text(value):
@@ -1649,7 +1678,7 @@ class SafeSession(requests.Session):
 
 
 def initialize():
-    global PROXIES, session, EMBY_URL, MP_URL, COUNTRY_CODES
+    global PROXIES, session, EMBY_URL, MP_URL, COUNTRY_CODES, PROTECTED_COLLECTION_NAMES
     if LANGUAGE not in BUILT_IN_LANGUAGES + CATALOG_LANGUAGES:
         raise ValueError(f"Unsupported LANGUAGE: {LANGUAGE}. See the supported codes in the README.")
     for key in ("FAVORITES_ENABLE", "MP_ENABLE", "USE_PROXY", "EMBY_VERIFY_SSL", "MP_VERIFY_SSL"):
@@ -1706,6 +1735,7 @@ def initialize():
     globals()["MP_EXCLUDE_MOVIE_IDS"] = {str(i) for i in MP_EXCLUDE_MOVIE_IDS}
     globals()["MP_EXCLUDE_SERIES_IDS"] = {str(i) for i in MP_EXCLUDE_SERIES_IDS}
     localize_list_names(read_catalog_names())
+    PROTECTED_COLLECTION_NAMES = validate_collection_names()
     PROXIES = {"http": PROXY_URL, "https": PROXY_URL} if USE_PROXY else None
     session = SafeSession()
     retry = Retry(total=3, backoff_factor=1, status_forcelist=[429, 500, 502, 503, 504],
@@ -1728,7 +1758,7 @@ sync_stats = {
     "mp_series_failed": 0, "mp_series_excluded": 0,
     "mp_season_subscribed": 0, "mp_season_existed": 0,
     "mp_season_failed": 0,
-    "poster_failed": [],
+    "poster_failed": Counter(),
     "pending_posters": [], 
     "synced_collection_ids": set(),
     "lists_report": {}
@@ -1839,61 +1869,79 @@ def get_original_poster(tmdb_id, item_type="movie", strict_original=False):
     except Exception:
         return ""
 
+def record_poster_failure(name, reason, detail=""):
+    sync_stats["poster_failed"][reason] += 1
+    suffix = f" · {detail}" if detail else ""
+    print(f"    ⚠️ [{name}] {reason}{suffix}")
+
+
 def upload_poster_to_emby(col_id, poster_path, col_name, only_if_missing=False, refresh_after_upload=True):
     'Upload a Base64 poster and optionally trigger an Emby refresh.'
-    if not poster_path: return False
-    
-    # Use the configured image size; w780 reduces daily download traffic.
+    if not poster_path:
+        record_poster_failure(col_name, tr('Original-language poster unavailable'))
+        return False
+
     image_url = f"https://image.tmdb.org/t/p/{POSTER_SIZE}{poster_path}"
+    emby_images_url = f"{EMBY_URL}/emby/Items/{col_id}/Images"
+    emby_params = {"api_key": EMBY_API_KEY}
+    download_step = 'TMDb poster download failed'
+    step = download_step
     try:
         img_res = session.get(image_url, proxies=PROXIES, timeout=15)
-        if img_res.status_code == 200:
-            # 1. Encode the image as Base64 for Emby.
-            b64_image = base64.b64encode(img_res.content).decode('utf-8')
-            mime_type = img_res.headers.get('Content-Type', 'image/jpeg')
-            
-            # Recheck missing media images; collection posters retain their replacement behavior.
-            if only_if_missing:
-                check = session.get(f"{EMBY_URL}/emby/Items/{col_id}/Images", params={"api_key": EMBY_API_KEY}, timeout=10)
-                check.raise_for_status()
-                if any(image.get("ImageType") == "Primary" for image in check.json()):
-                    print(tr('    ⏭️ [{v0}] already has a primary image; skipping', v0=col_name))
-                    return None
-            url = f"{EMBY_URL}/emby/Items/{col_id}/Images/Primary"
-            # Declare the image MIME type and send a Base64 body.
-            headers = {"Content-Type": mime_type}
-            
-            res = session.post(
-                url, params={"api_key": EMBY_API_KEY}, data=b64_image, 
-                headers=headers, proxies={"http": None, "https": None}, timeout=10
-            )
-            
-            if res.status_code in [200, 204]:
-                if only_if_missing:
-                    check = session.get(f"{EMBY_URL}/emby/Items/{col_id}/Images", params={"api_key": EMBY_API_KEY}, timeout=10)
-                    check.raise_for_status()
-                    if not any(image.get("ImageType") == "Primary" for image in check.json()):
-                        print(tr('    ⚠️ [{v0}] upload accepted, but primary image not yet confirmed', v0=col_name))
-                        return False
-                # Avoid another metadata pass on newly named, script-managed collections.
-                try:
-                    if not only_if_missing and refresh_after_upload:
-                        session.post(
-                            f"{EMBY_URL}/emby/Items/{col_id}/Refresh",
-                            params={"api_key": EMBY_API_KEY, "Recursive": False, "ImageRefreshMode": "FullRefresh"},
-                            timeout=5
-                        )
-                except Exception: pass
-                
-                print(tr('    🖼️ Poster uploaded: {v0}', v0=col_name))
-                return True
-            else:
-                print(tr('    ⚠️ [{v0}] poster upload rejected, status: {v1}', v0=col_name, v1=res.status_code))
+        if img_res.status_code != 200:
+            record_poster_failure(col_name, f"{tr(step)} (HTTP {img_res.status_code})")
+            return False
+
+        b64_image = base64.b64encode(img_res.content).decode('utf-8')
+        mime_type = img_res.headers.get('Content-Type', 'image/jpeg')
+
+        # Recheck missing media images; collection posters retain their replacement behavior.
+        if only_if_missing:
+            step = 'Emby primary image check failed'
+            check = session.get(emby_images_url, params=emby_params, timeout=10)
+            check.raise_for_status()
+            if any(image.get("ImageType") == "Primary" for image in check.json()):
+                print(tr('    ⏭️ [{v0}] already has a primary image; skipping', v0=col_name))
+                return None
+
+        step = 'Emby poster upload failed'
+        res = session.post(
+            f"{emby_images_url}/Primary", params=emby_params, data=b64_image,
+            headers={"Content-Type": mime_type}, proxies={"http": None, "https": None}, timeout=10
+        )
+        if res.status_code not in (200, 204):
+            record_poster_failure(col_name, f"{tr(step)} (HTTP {res.status_code})")
+            return False
+
+        if only_if_missing:
+            step = 'Emby primary image verification failed'
+            check = session.get(emby_images_url, params=emby_params, timeout=10)
+            check.raise_for_status()
+            if not any(image.get("ImageType") == "Primary" for image in check.json()):
+                record_poster_failure(col_name, tr('Emby accepted the upload but has not confirmed the primary image'))
                 return False
-                
-    except Exception as e:
-        print(tr('    ⚠️ Poster upload error: {v0}', v0=type(e).__name__))
-    return False
+        elif refresh_after_upload:
+            # Avoid another metadata pass on newly named, script-managed collections.
+            try:
+                session.post(
+                    f"{EMBY_URL}/emby/Items/{col_id}/Refresh",
+                    params={"api_key": EMBY_API_KEY, "Recursive": False, "ImageRefreshMode": "FullRefresh"},
+                    timeout=5
+                )
+            except Exception:
+                pass
+    except Exception as error:
+        cause = type(error).__name__
+        if isinstance(error, requests.exceptions.HTTPError) and error.response is not None:
+            cause = f"HTTP {error.response.status_code}"
+        reason = f"{tr(step)} ({cause})"
+        if step == download_step and isinstance(error, (requests.exceptions.ConnectionError, requests.exceptions.Timeout)):
+            reason += f" · {tr('Check access to image.tmdb.org and the proxy settings (USE_PROXY / PROXY_URL)')}"
+        record_poster_failure(col_name, reason, str(error))
+        return False
+
+    print(tr('    🖼️ Poster uploaded: {v0}', v0=col_name))
+    return True
 
 def fix_missing_media_posters(items):
     'Queue original-language posters only for movies and shows without a primary image.'
@@ -1909,27 +1957,30 @@ def fix_missing_media_posters(items):
         tmdb_id = (item.get("ProviderIds") or {}).get("Tmdb")
         if not tmdb_id:
             print(tr('  [Skip] {v0}: missing TMDb ID', v0=name))
-            sync_stats["poster_failed"].append(tr('{v0} (missing TMDb ID)', v0=name))
+            sync_stats["poster_failed"][tr('Missing TMDb ID')] += 1
             continue
         poster_path = get_original_poster(tmdb_id, "movie" if item_type == "Movie" else "tv", strict_original=True)
         if not poster_path:
             print(tr('  [Skip] {v0}: original-language poster unavailable; check TMDb images or network', v0=name))
-            sync_stats["poster_failed"].append(tr('{v0} (original-language poster unavailable)', v0=name))
+            sync_stats["poster_failed"][tr('Original-language poster unavailable')] += 1
             continue
         print(tr('  [Pending repair] {v0}', v0=name))
         sync_stats["pending_posters"].append({"id": item["Id"], "path": poster_path,
                                             "name": name, "media_type": item_type})
 
 def managed_collection_names():
-    managed_names = {lst["name"] for lst in CUSTOM_LISTS + DOUBAN_GENRE_LISTS + DOUBAN_TV_LISTS}
-    managed_names.update(country_collection_name(code, kind)
-                         for code in COUNTRY_CODES for kind in ("Movie", "Series"))
+    managed_names = set(configured_collection_names())
     return managed_names | {alias for name in managed_names for alias in OLD_COLLECTION_NAMES.get(name, [])}
 
 
 def temporary_collection_base(name):
     match = re.fullmatch(r"(.+) \[sync-[0-9]{19}\]", name)
     return match.group(1) if match else None
+
+
+def has_protected_collection_name(name):
+    return (collection_name_key(name) in PROTECTED_COLLECTION_NAMES
+            or collection_name_key(temporary_collection_base(name) or name) in PROTECTED_COLLECTION_NAMES)
 
 
 def cleanup_stale_sync_collections():
@@ -1939,6 +1990,7 @@ def cleanup_stale_sync_collections():
     retired_names = {name for ident, name in RETIRED_LIST_NAMES.items() if ident not in configured_ids}
     candidates = [col for col in get_emby_items("BoxSet", fields="")
                   if col.get("Type") == "BoxSet" and col["Name"] not in managed_names
+                  and not has_protected_collection_name(col["Name"])
                   and (col["Name"] in retired_names or temporary_collection_base(col["Name"]))]
     if not candidates:
         return True
@@ -1972,7 +2024,8 @@ def fix_missing_collection_posters():
         for col in collections:
             col_id = col["Id"]
             col_name = col["Name"]
-            if col_id in sync_stats["synced_collection_ids"] or col_name in exclude_names:
+            if (col_id in sync_stats["synced_collection_ids"] or col_name in exclude_names
+                    or has_protected_collection_name(col_name)):
                 continue
             if temporary_collection_base(col_name) in exclude_names:
                 continue
@@ -2026,10 +2079,15 @@ def update_collection_by_name(name, item_ids, list_desc="", poster_path="", *, m
     'Clear old copies, then recreate under the final name only when enough items match.'
     try:
         collections = get_emby_items("BoxSet", fields="")
-        target_names = {name, *OLD_COLLECTION_NAMES.get(name, [])}
+        # The configured name owns its exact match. Historical names may be
+        # deleted only if no other configured collection claims them.
+        aliases = {alias for alias in OLD_COLLECTION_NAMES.get(name, [])
+                   if collection_name_key(alias) not in PROTECTED_COLLECTION_NAMES}
+        target_names = {name, *aliases}
         old = [col for col in collections if col["Name"] in target_names]
         temporary = [col for col in collections if col["Name"] not in target_names
-                     and temporary_collection_base(col["Name"]) in target_names]
+                     and temporary_collection_base(col["Name"]) in target_names
+                     and not has_protected_collection_name(col["Name"])]
         item_ids = list(dict.fromkeys(item_ids))
         rebuild = len(item_ids) >= min_matches
         users = get_emby_users() if rebuild and list_desc else []
@@ -2647,8 +2705,6 @@ def process():
                 sync_stats["fixed_cover_names"].append(p["name"])
             elif poster_injected:
                 list_poster_count += 1
-            elif not poster_injected:
-                sync_stats["poster_failed"].append(p["name"])
             time.sleep(0.5) # Pause briefly between consecutive requests.
 
     # Stage 6: build and send the report.
@@ -2760,13 +2816,11 @@ def process():
         for f in sync_stats['mp_failed'][:3]: report.append(f"  • {f}")
         if len(sync_stats['mp_failed']) > 3: report.append(tr('  • ... {v0} titles in total', v0=len(sync_stats['mp_failed'])))
 
-    # Append failed poster uploads.
+    # Group report entries by cause so repeated connection failures stay compact.
     if sync_stats["poster_failed"]:
         report.append(tr('\n🖼️⚠️ [Failed poster lookups/uploads]:'))
-        for f in sync_stats["poster_failed"][:3]:
-            report.append(f"  • {f}")
-        if len(sync_stats["poster_failed"]) > 3:
-            report.append(tr('  • ... {v0} items in total', v0=len(sync_stats['poster_failed'])))
+        for reason, count in sync_stats["poster_failed"].items():
+            report.append(tr('  • {reason} · {count} affected', reason=reason, count=count))
 
     # Keep skipped collection names and poster repair details in the task log.
     if sync_stats["insufficient_matches"]:
